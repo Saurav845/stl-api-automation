@@ -1,0 +1,1479 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------< com.sportstech.api:api-automation-framework >-------------
+[INFO] Building api-automation-framework 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ api-automation-framework ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ api-automation-framework ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ api-automation-framework ---
+[INFO] Copying 3 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ api-automation-framework ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ api-automation-framework ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+[INFO] Running com.sportstech.api.tests.SmoveTrainingTest
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/auth-svc/api/mobile/account/login/customer
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "signUpType": "EMAIL",
+    "authMethod": "PASSWORD",
+    "email": "soumyasp0050@gmail.com",
+    "password": "Test@123",
+    "phoneCode": null,
+    "phone": null,
+    "otp": null,
+    "socialId": null
+}
+Request method:	GET
+Request URI:	https://api-dev.sportstech.app/program-mgmt-svc/api/mobile/smove/customer/programme/training/active
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:			<none>
+Active Programme ID: 734
+ACTIVE Slot Keys: [createdBy, createdDate, lastModifiedBy, lastModifiedDate, version, id, activityType, activityOrder, workout, status, timeSlotId, moveWorkoutConfig]
+ACTIVE Slot: {createdBy=14039, createdDate=1769689648755, lastModifiedBy=14039, lastModifiedDate=1769689648755, version=0, id=13157, activityType=WORKOUT, activityOrder=null, workout={createdBy=13727, createdDate=1766181391449, lastModifiedBy=14039, lastModifiedDate=1770862616278, version=124, id=1300, mongoId=null, duration=0, videoUrl=null, difficulty=null, published=false, type=MOVE_QUICKSTART, status=ACTIVE, imageList=[{file={createdBy=13727, createdDate=1766181391464, lastModifiedBy=13727, lastModifiedDate=1766181391464, version=0, id=37960, name=dark mode, description=, url=https://d1m4wo00y9ipwm.cloudfront.net/smove/84451085-03eb-4743-802c-0ac25b5978ae_move-quickstart-1.png, secured=false}, type=WORKOUT_IMAGE, id=1612}], videoList=[], equipmentType=null, supportedLanguages=[en, de, fr], count=123, contentAccessTypes=[FREEMIUM], contentAccessLevel=0, autoAdjustConfigurations=[], videoSource=null, controlFlags=[], appType=null, discontinued=false, gymWorkout=null, applicableClients=[], title=SportstechMove, description=SportstechMoveQuickStart, images={WORKOUT_IMAGE={file={createdBy=13727, createdDate=1766181391464, lastModifiedBy=13727, lastModifiedDate=1766181391464, version=0, id=37960, name=dark mode, description=, url=https://d1m4wo00y9ipwm.cloudfront.net/smove/84451085-03eb-4743-802c-0ac25b5978ae_move-quickstart-1.png, secured=false}, type=WORKOUT_IMAGE, id=1612}}, missingDetails=false, userDetails={}}, status=ACTIVE, timeSlotId=26506, moveWorkoutConfig={id=22844, mainWorkoutDurationMin=13, warmupDurationMin=1, coolDownDurationMin=1, totalDurationMin=15}}
+Found ACTIVE Workout slot. Status: ACTIVE, Activity: WORKOUT, activeProgrammeId: 734
+Found Workout ID: 1300, Move Config ID: 22844, Active Programme ID: 734
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-mgmt-svc/api/mobile/smove/workout/start
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "customWorkout": null,
+    "workout": {
+        "id": 1300
+    },
+    "connectedEquipmentModel": "FS-7F8A77",
+    "equipmentSubcategory": null,
+    "userTrainingProgrammeDataId": 734,
+    "moveWorkoutConfig": {
+        "id": 22844
+    }
+}
+Started Workout Session: ecd7b352-d54f-457f-887e-7d59c542b0c8
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 0.0,
+            "powerConsumption": 0.0,
+            "calories": 0.0,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 0,
+            "bpm": 80.0,
+            "steps": 0,
+            "time": 1770864639492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 6.9399999999999995,
+            "powerConsumption": 0.0,
+            "calories": 0.41500000000000004,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 5,
+            "bpm": 80.5,
+            "steps": 9,
+            "time": 1770864644492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 13.879999999999999,
+            "powerConsumption": 0.0,
+            "calories": 0.8300000000000001,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 10,
+            "bpm": 81.0,
+            "steps": 18,
+            "time": 1770864649492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 20.82,
+            "powerConsumption": 0.0,
+            "calories": 1.245,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 15,
+            "bpm": 81.5,
+            "steps": 27,
+            "time": 1770864654492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 27.759999999999998,
+            "powerConsumption": 0.0,
+            "calories": 1.6600000000000001,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 20,
+            "bpm": 82.0,
+            "steps": 36,
+            "time": 1770864659492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 34.699999999999996,
+            "powerConsumption": 0.0,
+            "calories": 2.075,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 25,
+            "bpm": 82.5,
+            "steps": 45,
+            "time": 1770864664492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 41.64,
+            "powerConsumption": 0.0,
+            "calories": 2.49,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 30,
+            "bpm": 83.0,
+            "steps": 54,
+            "time": 1770864669492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 48.58,
+            "powerConsumption": 0.0,
+            "calories": 2.9050000000000002,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 35,
+            "bpm": 83.5,
+            "steps": 64,
+            "time": 1770864674492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 55.519999999999996,
+            "powerConsumption": 0.0,
+            "calories": 3.3200000000000003,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 40,
+            "bpm": 84.0,
+            "steps": 73,
+            "time": 1770864679492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 62.459999999999994,
+            "powerConsumption": 0.0,
+            "calories": 3.7350000000000003,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 45,
+            "bpm": 84.5,
+            "steps": 82,
+            "time": 1770864684492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 69.39999999999999,
+            "powerConsumption": 0.0,
+            "calories": 4.15,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 50,
+            "bpm": 85.0,
+            "steps": 91,
+            "time": 1770864689492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 76.33999999999999,
+            "powerConsumption": 0.0,
+            "calories": 4.565,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 55,
+            "bpm": 85.5,
+            "steps": 100,
+            "time": 1770864694492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 83.28,
+            "powerConsumption": 0.0,
+            "calories": 4.98,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 60,
+            "bpm": 86.0,
+            "steps": 109,
+            "time": 1770864699492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 90.22,
+            "powerConsumption": 0.0,
+            "calories": 5.3950000000000005,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 65,
+            "bpm": 86.5,
+            "steps": 118,
+            "time": 1770864704492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 97.16,
+            "powerConsumption": 0.0,
+            "calories": 5.8100000000000005,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 70,
+            "bpm": 87.0,
+            "steps": 128,
+            "time": 1770864709492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 104.1,
+            "powerConsumption": 0.0,
+            "calories": 6.2250000000000005,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 75,
+            "bpm": 87.5,
+            "steps": 137,
+            "time": 1770864714492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 111.03999999999999,
+            "powerConsumption": 0.0,
+            "calories": 6.640000000000001,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 80,
+            "bpm": 88.0,
+            "steps": 146,
+            "time": 1770864719492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 117.97999999999999,
+            "powerConsumption": 0.0,
+            "calories": 7.055000000000001,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 85,
+            "bpm": 88.5,
+            "steps": 155,
+            "time": 1770864724492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 124.91999999999999,
+            "powerConsumption": 0.0,
+            "calories": 7.470000000000001,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 90,
+            "bpm": 89.0,
+            "steps": 164,
+            "time": 1770864729492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 131.85999999999999,
+            "powerConsumption": 0.0,
+            "calories": 7.885000000000001,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 95,
+            "bpm": 89.5,
+            "steps": 173,
+            "time": 1770864734492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 138.79999999999998,
+            "powerConsumption": 0.0,
+            "calories": 8.3,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 100,
+            "bpm": 90.0,
+            "steps": 183,
+            "time": 1770864739492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 145.73999999999998,
+            "powerConsumption": 0.0,
+            "calories": 8.715,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 105,
+            "bpm": 90.5,
+            "steps": 192,
+            "time": 1770864744492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 152.67999999999998,
+            "powerConsumption": 0.0,
+            "calories": 9.13,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 110,
+            "bpm": 91.0,
+            "steps": 201,
+            "time": 1770864749492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 159.61999999999998,
+            "powerConsumption": 0.0,
+            "calories": 9.545,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 115,
+            "bpm": 91.5,
+            "steps": 210,
+            "time": 1770864754492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 166.56,
+            "powerConsumption": 0.0,
+            "calories": 9.96,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 120,
+            "bpm": 92.0,
+            "steps": 219,
+            "time": 1770864759492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 173.5,
+            "powerConsumption": 0.0,
+            "calories": 10.375,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 125,
+            "bpm": 92.5,
+            "steps": 228,
+            "time": 1770864764492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 180.44,
+            "powerConsumption": 0.0,
+            "calories": 10.790000000000001,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 130,
+            "bpm": 93.0,
+            "steps": 237,
+            "time": 1770864769492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 187.38,
+            "powerConsumption": 0.0,
+            "calories": 11.205,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 135,
+            "bpm": 93.5,
+            "steps": 247,
+            "time": 1770864774492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 194.32,
+            "powerConsumption": 0.0,
+            "calories": 11.620000000000001,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 140,
+            "bpm": 94.0,
+            "steps": 256,
+            "time": 1770864779492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 201.26,
+            "powerConsumption": 0.0,
+            "calories": 12.035,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 145,
+            "bpm": 94.5,
+            "steps": 265,
+            "time": 1770864784492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 208.2,
+            "powerConsumption": 0.0,
+            "calories": 12.450000000000001,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 150,
+            "bpm": 95.0,
+            "steps": 274,
+            "time": 1770864789492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 215.14,
+            "powerConsumption": 0.0,
+            "calories": 12.865,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 155,
+            "bpm": 95.5,
+            "steps": 283,
+            "time": 1770864794492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 222.07999999999998,
+            "powerConsumption": 0.0,
+            "calories": 13.280000000000001,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 160,
+            "bpm": 96.0,
+            "steps": 292,
+            "time": 1770864799492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 229.01999999999998,
+            "powerConsumption": 0.0,
+            "calories": 13.695,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 165,
+            "bpm": 96.5,
+            "steps": 301,
+            "time": 1770864804492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 235.95999999999998,
+            "powerConsumption": 0.0,
+            "calories": 14.110000000000001,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 170,
+            "bpm": 97.0,
+            "steps": 311,
+            "time": 1770864809492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 242.89999999999998,
+            "powerConsumption": 0.0,
+            "calories": 14.525,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 175,
+            "bpm": 97.5,
+            "steps": 320,
+            "time": 1770864814492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 249.83999999999997,
+            "powerConsumption": 0.0,
+            "calories": 14.940000000000001,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 180,
+            "bpm": 98.0,
+            "steps": 329,
+            "time": 1770864819492
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-mgmt-svc/api/mobile/smove/workout/finish/ecd7b352-d54f-457f-887e-7d59c542b0c8
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:			<none>
+Workout Finished Successfully
+Request method:	GET
+Request URI:	https://api-dev.sportstech.app/workout-mgmt-svc/api/mobile/workout/history/37725
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:			<none>
+Recorded Distance: 249.84
+Verified Workout History for ID: 37725
+Request method:	PATCH
+Request URI:	https://api-dev.sportstech.app/workout-mgmt-svc/api/mobile/smove/workout-history/37725/completion-feedback
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCI5ODU0NTMyYy0xM2MyLTRjMTctYjhmMS1hZDNmZjlmZDY2NDNcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjQ2MzcsImV4cCI6MTc3MTAzNzQzN30.bUQsr8Gz1om9q--pyavQ1jMeNyDamhjHZMhCKzlUltw
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "completionFeedback": "PERFECT"
+}
+Send Completion Feedback Failed. Status: 500
+Response: {"message":"[500 Internal Server Error] during [POST] to [http://program-mgmt.platform/api/mobile/smove/customer/programme/training/feedback] [ProgrammeManagementClient#updateFeedbackScore(WorkoutSessionCompletedEventData)]: [{\"message\":\"JDBC exception executing SQL [SELECT\\n\\t\\tutpstsd.*\\n\\tFROM\\n\\t\\tuser_training_programme_schedule_time_slot_data utpstsd\\n\\tWHERE utpstsd.workout_history_id = ? LIMIT 1\\n] [ERROR: current ... (625 bytes)]","status":500,"errors":[{"path":null,"value":null,"message":"[500 Internal Server Error] during [POST] to [http://program-mgmt.platform/api/mobile/smove/customer/programme/training/feedback] [ProgrammeManagementClient#updateFeedbackScore(WorkoutSessionCompletedEventData)]: [{\"message\":\"JDBC exception executing SQL [SELECT\\n\\t\\tutpstsd.*\\n\\tFROM\\n\\t\\tuser_training_programme_schedule_time_slot_data utpstsd\\n\\tWHERE utpstsd.workout_history_id = ? LIMIT 1\\n] [ERROR: current ... (625 bytes)]","service":null}]}
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 23.60 s <<< FAILURE! -- in com.sportstech.api.tests.SmoveTrainingTest
+[ERROR] com.sportstech.api.tests.SmoveTrainingTest.testSmoveTrainingFlow -- Time elapsed: 23.56 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Send Completion Feedback failed ==> expected: <200> but was: <500>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:559)
+	at com.sportstech.api.tests.SmoveTrainingTest.testSmoveTrainingFlow(SmoveTrainingTest.java:202)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:147)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:127)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:90)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:55)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:102)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:54)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:86)
+	at org.junit.platform.launcher.core.DefaultLauncherSession$DelegatingLauncher.execute(DefaultLauncherSession.java:86)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   SmoveTrainingTest.testSmoveTrainingFlow:202 Send Completion Feedback failed ==> expected: <200> but was: <500>
+[INFO] 
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  25.757 s
+[INFO] Finished at: 2026-02-12T08:20:58+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.1.2:test (default-test) on project api-automation-framework: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /Volumes/Saurav_SSD/api-automation-framework/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

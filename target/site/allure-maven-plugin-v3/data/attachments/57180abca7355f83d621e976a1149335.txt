@@ -1,0 +1,3 @@
+Endpoint : POST https://api-staging.sportstech.app/program-mgmt-svc/api/mobile/smove/programme/training/join/7125
+Status   : 200
+Duration : 1478 ms

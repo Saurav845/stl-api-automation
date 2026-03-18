@@ -1,0 +1,3 @@
+Endpoint : GET https://api-staging.sportstech.app/chat-mgmt-svc/api/ai-coach/feedback/chat-history/4862?page=0&size=10&sort=id%2Cdesc
+Status   : 200
+Duration : 169 ms

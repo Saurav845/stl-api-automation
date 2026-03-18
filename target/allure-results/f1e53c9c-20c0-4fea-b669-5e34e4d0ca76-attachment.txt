@@ -1,0 +1,3 @@
+Endpoint : POST https://api-dev.sportstech.app/auth-svc/api/mobile/account/login/customer
+Status   : 200
+Duration : 1188 ms

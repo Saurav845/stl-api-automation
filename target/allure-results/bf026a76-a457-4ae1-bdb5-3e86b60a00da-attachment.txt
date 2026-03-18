@@ -1,0 +1,3 @@
+Endpoint : GET https://api-staging.sportstech.app/stl-challenge-mgmt-svc/api/mobile/stl-challenge?search=status%3D%3DACTIVE&size=20&page=0&sort=id%2Cdesc
+Status   : 200
+Duration : 2537 ms

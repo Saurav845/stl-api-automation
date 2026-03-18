@@ -1,0 +1,3 @@
+Endpoint : GET https://api-staging.sportstech.app/program-mgmt-svc/api/mobile/smove/programme/training?page=0&size=50&sort=id%2Cdesc
+Status   : 200
+Duration : 388 ms

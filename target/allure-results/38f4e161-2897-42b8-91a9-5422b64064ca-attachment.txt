@@ -1,0 +1,3 @@
+Endpoint : POST https://api-staging.sportstech.app/workout-mgmt-svc/api/mobile/smove/workout/finish/02febbcd-7811-47c2-930d-a33adb39d5ab
+Status   : 200
+Duration : 370 ms

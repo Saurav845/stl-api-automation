@@ -1,0 +1,3 @@
+Endpoint : GET https://api-staging.sportstech.app/workout-mgmt-svc/api/mobile/view/workout?search=%28%28published%3D%3Dtrue%29%20and%20%28titles%3D%3D*Dev*%20or%20trainerNames%3D%3D*Dev*%29%20and%20%28type%3D%3DLANDSCAPE%29%20and%20%28isGuided%3D%3Dtrue%29%29&page=0&size=20&sort=id%2Cdesc
+Status   : 200
+Duration : 389 ms

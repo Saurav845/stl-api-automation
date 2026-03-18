@@ -1,0 +1,43 @@
+<div>Status code 500 </div>
+
+
+<h4>Body</h4>
+<div>
+    <pre class="preformated-text">
+{
+    &quot;message&quot;: &quot;could not execute statement [ERROR: insert or update on table \&quot;ai_coach_feedback_analytics\&quot; violates foreign key constraint \&quot;fk_ai_coach_analytics_user_id\&quot;\n  Detail: Key (user_id)=(14077) is not present in table \&quot;users\&quot;.] [insert into ai_coach_feedback_analytics (accuracy,clarity,relevance,retraining_count,safety,system_message_count,thumbs_down,thumbs_up,tone,user_id,user_message_count) values (?,?,?,?,?,?,?,?,?,?,?)]; SQL [insert into ai_coach_feedback_analytics (accuracy,clarity,relevance,retraining_count,safety,system_message_count,thumbs_down,thumbs_up,tone,user_id,user_message_count) values (?,?,?,?,?,?,?,?,?,?,?)]; constraint [fk_ai_coach_analytics_user_id]&quot;,
+    &quot;status&quot;: 500,
+    &quot;errors&quot;: [
+        {
+            &quot;path&quot;: null,
+            &quot;value&quot;: null,
+            &quot;message&quot;: &quot;could not execute statement [ERROR: insert or update on table \&quot;ai_coach_feedback_analytics\&quot; violates foreign key constraint \&quot;fk_ai_coach_analytics_user_id\&quot;\n  Detail: Key (user_id)=(14077) is not present in table \&quot;users\&quot;.] [insert into ai_coach_feedback_analytics (accuracy,clarity,relevance,retraining_count,safety,system_message_count,thumbs_down,thumbs_up,tone,user_id,user_message_count) values (?,?,?,?,?,?,?,?,?,?,?)]; SQL [insert into ai_coach_feedback_analytics (accuracy,clarity,relevance,retraining_count,safety,system_message_count,thumbs_down,thumbs_up,tone,user_id,user_message_count) values (?,?,?,?,?,?,?,?,?,?,?)]; constraint [fk_ai_coach_analytics_user_id]&quot;,
+            &quot;service&quot;: null
+        }
+    ]
+}    </pre>
+</div>
+
+<h4>Headers</h4>
+<div>
+        <div>Transfer-Encoding: chunked</div>
+        <div>expires: 0</div>
+        <div>x-envoy-upstream-service-time: 134</div>
+        <div>Server: cloudflare</div>
+        <div>CF-RAY: 9dcbeb0f1b907f0c-MAA</div>
+        <div>vary: Origin,Access-Control-Request-Method,Access-Control-Request-Headers</div>
+        <div>x-frame-options: DENY</div>
+        <div>Connection: keep-alive</div>
+        <div>cf-cache-status: DYNAMIC</div>
+        <div>Date: Sun, 15 Mar 2026 13:38:23 GMT</div>
+        <div>pragma: no-cache</div>
+        <div>x-content-type-options: nosniff</div>
+        <div>x-xss-protection: 0</div>
+        <div>Cache-Control: no-cache, no-store, max-age=0, must-revalidate</div>
+        <div>Nel: {&quot;report_to&quot;:&quot;cf-nel&quot;,&quot;success_fraction&quot;:0.0,&quot;max_age&quot;:604800}</div>
+        <div>Report-To: {&quot;group&quot;:&quot;cf-nel&quot;,&quot;max_age&quot;:604800,&quot;endpoints&quot;:[{&quot;url&quot;:&quot;https://a.nel.cloudflare.com/report/v4?s=7QVhUavQNSQMNNRsbMVAyY1b6mFhtygRKtZBRLSG%2FgpiEEdiVkefhfvpi1yKr1FnswX3WO2UPnBAzaMJ739DD90HYG%2BvQIwONRQn3aoydNrAe0ZgwmbTtCA%3D&quot;}]}</div>
+        <div>referrer-policy: no-referrer</div>
+        <div>Content-Type: application/json</div>
+</div>
+
+

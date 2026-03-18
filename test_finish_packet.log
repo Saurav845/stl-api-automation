@@ -1,0 +1,594 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------< com.sportstech.api:api-automation-framework >-------------
+[INFO] Building api-automation-framework 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ api-automation-framework ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ api-automation-framework ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ api-automation-framework ---
+[INFO] Copying 3 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ api-automation-framework ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ api-automation-framework ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+[INFO] Running com.sportstech.api.tests.SmoveTrainingTest
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/auth-svc/api/mobile/account/login/customer
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "signUpType": "EMAIL",
+    "authMethod": "PASSWORD",
+    "email": "soumyasp0050@gmail.com",
+    "password": "Test@123",
+    "phoneCode": null,
+    "phone": null,
+    "otp": null,
+    "socialId": null
+}
+Request method:	GET
+Request URI:	https://api-dev.sportstech.app/program-mgmt-svc/api/mobile/smove/customer/programme/training/active
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCJhNTM2ZTIwOS1kZDA3LTRkNGYtYTU3Ni1iNWUzMjFjM2Y1NjZcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjU2MzIsImV4cCI6MTc3MTAzODQzMn0.TUZyHLR8aHJeN46nl9HOosMEjINrD4223gc_f3oMOcY
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:			<none>
+Active Programme ID: 734
+ACTIVE Slot Keys: [createdBy, createdDate, lastModifiedBy, lastModifiedDate, version, id, activityType, activityOrder, workout, status, timeSlotId, moveWorkoutConfig]
+ACTIVE Slot: {createdBy=14039, createdDate=1769689648755, lastModifiedBy=14039, lastModifiedDate=1769689648755, version=0, id=13157, activityType=WORKOUT, activityOrder=null, workout={createdBy=13727, createdDate=1766181391449, lastModifiedBy=14039, lastModifiedDate=1770864639336, version=125, id=1300, mongoId=null, duration=0, videoUrl=null, difficulty=null, published=false, type=MOVE_QUICKSTART, status=ACTIVE, imageList=[{file={createdBy=13727, createdDate=1766181391464, lastModifiedBy=13727, lastModifiedDate=1766181391464, version=0, id=37960, name=dark mode, description=, url=https://d1m4wo00y9ipwm.cloudfront.net/smove/84451085-03eb-4743-802c-0ac25b5978ae_move-quickstart-1.png, secured=false}, type=WORKOUT_IMAGE, id=1612}], videoList=[], equipmentType=null, supportedLanguages=[en, de, fr], count=124, contentAccessTypes=[FREEMIUM], contentAccessLevel=0, autoAdjustConfigurations=[], videoSource=null, controlFlags=[], appType=null, discontinued=false, gymWorkout=null, applicableClients=[], title=SportstechMove, description=SportstechMoveQuickStart, images={WORKOUT_IMAGE={file={createdBy=13727, createdDate=1766181391464, lastModifiedBy=13727, lastModifiedDate=1766181391464, version=0, id=37960, name=dark mode, description=, url=https://d1m4wo00y9ipwm.cloudfront.net/smove/84451085-03eb-4743-802c-0ac25b5978ae_move-quickstart-1.png, secured=false}, type=WORKOUT_IMAGE, id=1612}}, missingDetails=false, userDetails={}}, status=ACTIVE, timeSlotId=26506, moveWorkoutConfig={id=22844, mainWorkoutDurationMin=13, warmupDurationMin=1, coolDownDurationMin=1, totalDurationMin=15}}
+Found ACTIVE Workout slot. Status: ACTIVE, Activity: WORKOUT, activeProgrammeId: 734
+Found Workout ID: 1300, Move Config ID: 22844, Active Programme ID: 734
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-mgmt-svc/api/mobile/smove/workout/start
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCJhNTM2ZTIwOS1kZDA3LTRkNGYtYTU3Ni1iNWUzMjFjM2Y1NjZcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjU2MzIsImV4cCI6MTc3MTAzODQzMn0.TUZyHLR8aHJeN46nl9HOosMEjINrD4223gc_f3oMOcY
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "customWorkout": null,
+    "workout": {
+        "id": 1300
+    },
+    "connectedEquipmentModel": "FS-7F8A77",
+    "equipmentSubcategory": null,
+    "userTrainingProgrammeDataId": 734,
+    "moveWorkoutConfig": {
+        "id": 22844
+    }
+}
+Started Workout Session: a496edf1-7ec7-4ffb-b483-9d503baefc4f
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/a496edf1-7ec7-4ffb-b483-9d503baefc4f
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCJhNTM2ZTIwOS1kZDA3LTRkNGYtYTU3Ni1iNWUzMjFjM2Y1NjZcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjU2MzIsImV4cCI6MTc3MTAzODQzMn0.TUZyHLR8aHJeN46nl9HOosMEjINrD4223gc_f3oMOcY
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 0.0,
+            "powerConsumption": 0.0,
+            "calories": 0.0,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 0,
+            "bpm": 80.0,
+            "steps": 0,
+            "time": 1770865635586
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/a496edf1-7ec7-4ffb-b483-9d503baefc4f
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCJhNTM2ZTIwOS1kZDA3LTRkNGYtYTU3Ni1iNWUzMjFjM2Y1NjZcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjU2MzIsImV4cCI6MTc3MTAzODQzMn0.TUZyHLR8aHJeN46nl9HOosMEjINrD4223gc_f3oMOcY
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 6.9399999999999995,
+            "powerConsumption": 0.0,
+            "calories": 0.41500000000000004,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 5,
+            "bpm": 80.5,
+            "steps": 9,
+            "time": 1770865640586
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/a496edf1-7ec7-4ffb-b483-9d503baefc4f
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCJhNTM2ZTIwOS1kZDA3LTRkNGYtYTU3Ni1iNWUzMjFjM2Y1NjZcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjU2MzIsImV4cCI6MTc3MTAzODQzMn0.TUZyHLR8aHJeN46nl9HOosMEjINrD4223gc_f3oMOcY
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 13.879999999999999,
+            "powerConsumption": 0.0,
+            "calories": 0.8300000000000001,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 10,
+            "bpm": 81.0,
+            "steps": 18,
+            "time": 1770865645586
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/a496edf1-7ec7-4ffb-b483-9d503baefc4f
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCJhNTM2ZTIwOS1kZDA3LTRkNGYtYTU3Ni1iNWUzMjFjM2Y1NjZcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjU2MzIsImV4cCI6MTc3MTAzODQzMn0.TUZyHLR8aHJeN46nl9HOosMEjINrD4223gc_f3oMOcY
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 20.82,
+            "powerConsumption": 0.0,
+            "calories": 1.245,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 15,
+            "bpm": 81.5,
+            "steps": 27,
+            "time": 1770865650586
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/a496edf1-7ec7-4ffb-b483-9d503baefc4f
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCJhNTM2ZTIwOS1kZDA3LTRkNGYtYTU3Ni1iNWUzMjFjM2Y1NjZcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjU2MzIsImV4cCI6MTc3MTAzODQzMn0.TUZyHLR8aHJeN46nl9HOosMEjINrD4223gc_f3oMOcY
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 27.759999999999998,
+            "powerConsumption": 0.0,
+            "calories": 1.6600000000000001,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 20,
+            "bpm": 82.0,
+            "steps": 36,
+            "time": 1770865655586
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/a496edf1-7ec7-4ffb-b483-9d503baefc4f
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCJhNTM2ZTIwOS1kZDA3LTRkNGYtYTU3Ni1iNWUzMjFjM2Y1NjZcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjU2MzIsImV4cCI6MTc3MTAzODQzMn0.TUZyHLR8aHJeN46nl9HOosMEjINrD4223gc_f3oMOcY
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 34.699999999999996,
+            "powerConsumption": 0.0,
+            "calories": 2.075,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 25,
+            "bpm": 82.5,
+            "steps": 45,
+            "time": 1770865660586
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/a496edf1-7ec7-4ffb-b483-9d503baefc4f
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCJhNTM2ZTIwOS1kZDA3LTRkNGYtYTU3Ni1iNWUzMjFjM2Y1NjZcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjU2MzIsImV4cCI6MTc3MTAzODQzMn0.TUZyHLR8aHJeN46nl9HOosMEjINrD4223gc_f3oMOcY
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 41.64,
+            "powerConsumption": 0.0,
+            "calories": 2.49,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 30,
+            "bpm": 83.0,
+            "steps": 54,
+            "time": 1770865665586
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/a496edf1-7ec7-4ffb-b483-9d503baefc4f
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjoxNDAzOSxcInVzZXJOYW1lXCI6XCJTb3VteWEgUGF0dG5haWtcIixcImVtYWlsXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi4yMDIuMTA3LjIyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6MTM4OTQsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCJhNTM2ZTIwOS1kZDA3LTRkNGYtYTU3Ni1iNWUzMjFjM2Y1NjZcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJzb3VteWFzcDAwNTBAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzA4NjU2MzIsImV4cCI6MTc3MTAzODQzMn0.TUZyHLR8aHJeN46nl9HOosMEjINrD4223gc_f3oMOcY
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "moveHistoryData": [
+        {
+            "distance": 48.58,
+            "powerConsumption": 0.0,
+            "calories": 2.9050000000000002,
+            "incline": 4,
+            "finish": false,
+            "speed": 5.0,
+            "elapsedTime": 35,
+            "bpm": 83.5,
+            "steps": 64,
+            "time": 1770865670586
+        }
+    ],
+    "hrmConnected": false,
+    "activity": "WALKING"
+}
+Beacon data failed at 35s. Status: 520
+Response: <!DOCTYPE html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+<head>
+
+<title>sportstech.app | 520: Web server is returning an unknown error</title>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="stylesheet" id="cf_styles-css" href="/cdn-cgi/styles/main.css" />
+</head>
+<body>
+<div id="cf-wrapper">
+    <div id="cf-error-details" class="p-0">
+        <header class="mx-auto pt-10 lg:pt-6 lg:px-8 w-240 lg:w-full mb-8">
+            <h1 class="inline-block sm:block sm:mb-2 font-light text-60 lg:text-4xl text-black-dark leading-tight mr-2">
+                <span class="inline-block">Web server is returning an unknown error</span>
+                <span class="code-label">Error code 520</span>
+            </h1>
+            <div>
+                Visit <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_520&utm_campaign=api-dev.sportstech.app" target="_blank" rel="noopener noreferrer">cloudflare.com</a> for more information.
+            </div>
+            <div class="mt-3">2026-02-12 03:08:45 UTC</div>
+        </header>
+        <div class="my-8 bg-gradient-gray">
+            <div class="w-240 lg:w-full mx-auto">
+                <div class="clearfix md:px-8">
+                    <div id="cf-browser-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+  <div class="relative mb-10 md:m-0">
+    
+    <span class="cf-icon-browser block md:hidden h-20 bg-center bg-no-repeat"></span>
+    <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+    
+  </div>
+  <span class="md:block w-full truncate">You</span>
+  <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+  
+    Browser
+  
+  </h3>
+  
+  <span class="leading-1.3 text-2xl text-green-success">Working</span>
+  
+</div>
+                    <div id="cf-cloudflare-status" class=" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+  <div class="relative mb-10 md:m-0">
+    <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_520&#38;utm_campaign=api-dev.sportstech.app" target="_blank" rel="noopener noreferrer">
+    <span class="cf-icon-cloud block md:hidden h-20 bg-center bg-no-repeat"></span>
+    <span class="cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+    </a>
+  </div>
+  <span class="md:block w-full truncate">Bangalore</span>
+  <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+  <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_520&utm_campaign=api-dev.sportstech.app" target="_blank" rel="noopener noreferrer">
+    Cloudflare
+  </a>
+  </h3>
+  
+  <span class="leading-1.3 text-2xl text-green-success">Working</span>
+  
+</div>
+                    <div id="cf-host-status" class="cf-error-source relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center">
+  <div class="relative mb-10 md:m-0">
+    
+    <span class="cf-icon-server block md:hidden h-20 bg-center bg-no-repeat"></span>
+    <span class="cf-icon-error w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4"></span>
+    
+  </div>
+  <span class="md:block w-full truncate">api-dev.sportstech.app</span>
+  <h3 class="md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3">
+  
+    Host
+  
+  </h3>
+  
+  <span class="leading-1.3 text-2xl text-red-error">Error</span>
+  
+</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-240 lg:w-full mx-auto mb-8 lg:px-8">
+            <div class="clearfix">
+                <div class="w-1/2 md:w-full float-left pr-6 md:pb-10 md:pr-0 leading-relaxed">
+                    <h2 class="text-3xl font-normal leading-1.3 mb-4">What happened?</h2>
+                    <p>There is an unknown connection issue between Cloudflare and the origin web server. As a result, the web page can not be displayed.</p>
+                </div>
+                <div class="w-1/2 md:w-full float-left leading-relaxed">
+                    <h2 class="text-3xl font-normal leading-1.3 mb-4">What can I do?</h2>
+                    
+                <h3 class="text-15 font-semibold mb-2">If you are a visitor of this website:</h3>
+                <p class="mb-6">Please try again in a few minutes.</p>
+
+                <h3 class="text-15 font-semibold mb-2">If you are the owner of this website:</h3>
+                <p><span>There is an issue between Cloudflare's cache and your origin web server. Cloudflare monitors for these errors and automatically investigates the cause. To help support the investigation, you can pull the corresponding error log from your web server and submit it our support team.  Please include the Ray ID (which is at the bottom of this error page).</span> <a rel="noopener noreferrer" href=   "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-520/">Additional troubleshooting resources</a>.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cf-error-footer cf-wrapper w-240 lg:w-full py-10 sm:py-4 sm:px-8 mx-auto text-center sm:text-left border-solid border-0 border-t border-gray-300">
+    <p class="text-13">
+      <span class="cf-footer-item sm:block sm:mb-1">Cloudflare Ray ID: <strong class="font-semibold">9cc8e0a75afb0bc9</strong></span>
+      <span class="cf-footer-separator sm:hidden">&bull;</span>
+      <span id="cf-footer-item-ip" class="cf-footer-item hidden sm:block sm:mb-1">
+        Your IP:
+        <button type="button" id="cf-footer-ip-reveal" class="cf-footer-ip-reveal-btn">Click to reveal</button>
+        <span class="hidden" id="cf-footer-ip">106.202.107.220</span>
+        <span class="cf-footer-separator sm:hidden">&bull;</span>
+      </span>
+      <span class="cf-footer-item sm:block sm:mb-1"><span>Performance &amp; security by</span> <a rel="noopener noreferrer" href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_520&#38;utm_campaign=api-dev.sportstech.app" id="brand_link" target="_blank">Cloudflare</a></span>
+      
+    </p>
+    <script>(function(){function d(){var b=a.getElementById("cf-footer-item-ip"),c=a.getElementById("cf-footer-ip-reveal");b&&"classList"in b&&(b.classList.remove("hidden"),c.addEventListener("click",function(){c.classList.add("hidden");a.getElementById("cf-footer-ip").classList.remove("hidden")}))}var a=document;document.addEventListener&&a.addEventListener("DOMContentLoaded",d)})();</script>
+  </div><!-- /.error-footer -->
+
+    </div>
+</div>
+</body>
+</html>
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 96.18 s <<< FAILURE! -- in com.sportstech.api.tests.SmoveTrainingTest
+[ERROR] com.sportstech.api.tests.SmoveTrainingTest.testSmoveTrainingFlow -- Time elapsed: 96.13 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Beacon data failed at 35s ==> expected: <200> but was: <520>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:559)
+	at com.sportstech.api.tests.SmoveTrainingTest.testSmoveTrainingFlow(SmoveTrainingTest.java:162)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:147)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:127)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:90)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:55)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:102)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:54)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:86)
+	at org.junit.platform.launcher.core.DefaultLauncherSession$DelegatingLauncher.execute(DefaultLauncherSession.java:86)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   SmoveTrainingTest.testSmoveTrainingFlow:162 Beacon data failed at 35s ==> expected: <200> but was: <520>
+[INFO] 
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:38 min
+[INFO] Finished at: 2026-02-12T08:38:46+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.1.2:test (default-test) on project api-automation-framework: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /Volumes/Saurav_SSD/api-automation-framework/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

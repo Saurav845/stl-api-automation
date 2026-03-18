@@ -1,0 +1,511 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------< com.sportstech.api:api-automation-framework >-------------
+[INFO] Building api-automation-framework 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ api-automation-framework ---
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ api-automation-framework ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ api-automation-framework ---
+[INFO] Copying 3 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ api-automation-framework ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ api-automation-framework ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.sportstech.api.tests.CreateWorkoutTest
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/auth-svc/api/mobile/account/login/customer
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=STLIOS
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "signUpType": "EMAIL",
+    "authMethod": "PASSWORD",
+    "email": "math@gmail.com",
+    "password": "Test@123",
+    "phoneCode": null,
+    "phone": null,
+    "otp": null,
+    "socialId": null
+}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-mgmt-svc/api/workout
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=SGYMPRO
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjozNjA2MTY3LFwidXNlck5hbWVcIjpudWxsLFwiZW1haWxcIjpcIm1hdGhAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZGVcIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi41MS42NS4xNDJcIixcIm9wZXJhdGluZ1N5c3RlbVwiOm51bGwsXCJvcGVyYXRpbmdTeXN0ZW1WZXJzaW9uXCI6bnVsbCxcImRldmljZU1vZGVsXCI6bnVsbCxcImZpcmViYXNlVG9rZW5cIjpudWxsfSxcImFjY291bnRJZFwiOjM4MjMwNDIsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCIxNzg0NWFmNC1jMGQ3LTQzNDItODUwMi0wODQzZTFhYmE4OWFcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJtYXRoQGdtYWlsLmNvbVwiLFwicGVyc29uYVwiOlwiQ1VTVE9NRVJcIixcImNsaWVudFwiOm51bGwsXCJicm93c2VyU2Vzc2lvblwiOm51bGx9IiwiaWF0IjoxNzczMzg4NTg2LCJleHAiOjE3NzM1NjEzODZ9.5yEajffw3Uifx8OiQHweg03_pEVrrPo27j_k-Mj0tTo
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "duration": 1800,
+    "guided": true,
+    "supportedLanguages": [
+        "en"
+    ],
+    "videoUrl": "https://d1m4wo00y9ipwm.cloudfront.net/workout/video/d65c5051-fd8a-45b7-9239-4d6e88ed5f0e_Problem monitor.mp4",
+    "equipmentType": "DEVICE",
+    "difficulty": "BEGINNER",
+    "type": "NORMAL",
+    "applicableClients": [
+        "STLIOS",
+        "STLANDROID"
+    ],
+    "stagesList": [
+        {
+            "nameTranslations": [
+                {
+                    "language": "en",
+                    "text": "Training"
+                },
+                {
+                    "language": "de",
+                    "text": "Training"
+                }
+            ],
+            "duration": 1800
+        }
+    ],
+    "imageList": [
+        {
+            "file": {
+                "name": "dark mode",
+                "description": "",
+                "url": "https://d1m4wo00y9ipwm.cloudfront.net/workout/image/5d4101ae-c8b8-4afe-912a-7b256e91a2aa_f4fa9580-5b6e-44f1-a7c4-011db9765c59_251216_Sportstech_Journey_Jens_Fischer_RUN.png",
+                "secured": ""
+            },
+            "type": "WORKOUT_IMAGE"
+        }
+    ],
+    "contentAccessTypes": [
+        "STLPLUS"
+    ],
+    "contentAccessLevel": 1,
+    "trainers": [
+        {
+            "id": "31"
+        }
+    ],
+    "descTranslations": [
+        {
+            "language": "en",
+            "text": "english"
+        },
+        {
+            "language": "de",
+            "text": "german"
+        }
+    ],
+    "titleTranslations": [
+        {
+            "language": "en",
+            "text": "Hill View"
+        },
+        {
+            "language": "de",
+            "text": "Aussicht auf die Hügel"
+        }
+    ],
+    "workoutActivityType": [
+        {
+            "id": 1
+        },
+        {
+            "id": 2
+        },
+        {
+            "id": 3
+        }
+    ],
+    "equipmentSubcategory": [
+        {
+            "id": 236
+        },
+        {
+            "id": 229
+        },
+        {
+            "id": 228
+        },
+        {
+            "id": 227
+        },
+        {
+            "id": 220
+        },
+        {
+            "id": 219
+        }
+    ]
+}
+API: Create NORMAL Workout | Time: 198ms | Status: 400
+Response Body: {"type":"about:blank","title":"Bad Request","status":400,"detail":"Failed to read request","instance":"/api/workout","properties":null}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-mgmt-svc/api/workout
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=SGYMPRO
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjozNjA2MTY3LFwidXNlck5hbWVcIjpudWxsLFwiZW1haWxcIjpcIm1hdGhAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZGVcIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi41MS42NS4xNDJcIixcIm9wZXJhdGluZ1N5c3RlbVwiOm51bGwsXCJvcGVyYXRpbmdTeXN0ZW1WZXJzaW9uXCI6bnVsbCxcImRldmljZU1vZGVsXCI6bnVsbCxcImZpcmViYXNlVG9rZW5cIjpudWxsfSxcImFjY291bnRJZFwiOjM4MjMwNDIsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCIxNzg0NWFmNC1jMGQ3LTQzNDItODUwMi0wODQzZTFhYmE4OWFcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJtYXRoQGdtYWlsLmNvbVwiLFwicGVyc29uYVwiOlwiQ1VTVE9NRVJcIixcImNsaWVudFwiOm51bGwsXCJicm93c2VyU2Vzc2lvblwiOm51bGx9IiwiaWF0IjoxNzczMzg4NTg2LCJleHAiOjE3NzM1NjEzODZ9.5yEajffw3Uifx8OiQHweg03_pEVrrPo27j_k-Mj0tTo
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "duration": 1800,
+    "guided": true,
+    "supportedLanguages": [
+        "en"
+    ],
+    "videoUrl": "https://d1m4wo00y9ipwm.cloudfront.net/workout/video/d65c5051-fd8a-45b7-9239-4d6e88ed5f0e_Problem monitor.mp4",
+    "equipmentType": "DEVICE",
+    "difficulty": "BEGINNER",
+    "type": "LANDSCAPE",
+    "applicableClients": [
+        "STLIOS",
+        "STLANDROID"
+    ],
+    "stagesList": [
+        {
+            "nameTranslations": [
+                {
+                    "language": "en",
+                    "text": "Training"
+                },
+                {
+                    "language": "de",
+                    "text": "Training"
+                }
+            ],
+            "duration": 1800
+        }
+    ],
+    "imageList": [
+        {
+            "file": {
+                "name": "dark mode",
+                "description": "",
+                "url": "https://d1m4wo00y9ipwm.cloudfront.net/workout/image/5d4101ae-c8b8-4afe-912a-7b256e91a2aa_f4fa9580-5b6e-44f1-a7c4-011db9765c59_251216_Sportstech_Journey_Jens_Fischer_RUN.png",
+                "secured": ""
+            },
+            "type": "WORKOUT_IMAGE"
+        }
+    ],
+    "contentAccessTypes": [
+        "STLPLUS"
+    ],
+    "contentAccessLevel": 1,
+    "trainers": [
+        {
+            "id": "31"
+        }
+    ],
+    "descTranslations": [
+        {
+            "language": "en",
+            "text": "english"
+        },
+        {
+            "language": "de",
+            "text": "german"
+        }
+    ],
+    "titleTranslations": [
+        {
+            "language": "en",
+            "text": "Hill View"
+        },
+        {
+            "language": "de",
+            "text": "Aussicht auf die Hügel"
+        }
+    ],
+    "workoutActivityType": [
+        {
+            "id": 1
+        },
+        {
+            "id": 2
+        },
+        {
+            "id": 3
+        }
+    ],
+    "equipmentSubcategory": [
+        {
+            "id": 236
+        },
+        {
+            "id": 229
+        },
+        {
+            "id": 228
+        },
+        {
+            "id": 227
+        },
+        {
+            "id": 220
+        },
+        {
+            "id": 219
+        }
+    ]
+}
+API: Create LANDSCAPE Workout | Time: 276ms | Status: 400
+Response Body: {"type":"about:blank","title":"Bad Request","status":400,"detail":"Failed to read request","instance":"/api/workout","properties":null}
+API: Create LANDSCAPE Workout | Time: 276ms | Status: 400
+ERROR: Create LANDSCAPE Workout failed. Expected 200 but got 400
+Body: {"type":"about:blank","title":"Bad Request","status":400,"detail":"Failed to read request","instance":"/api/workout","properties":null}
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-mgmt-svc/api/workout
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=KmtKvd5QUZRX0HEWhsbBbodoNtBrkHOdbfGr7xQ8AKICHSJJSi3ishdksdl
+				x-stl-client=SGYMPRO
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjozNjA2MTY3LFwidXNlck5hbWVcIjpudWxsLFwiZW1haWxcIjpcIm1hdGhAZ21haWwuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZGVcIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHBzOi8vYXBpLWRldi5zcG9ydHN0ZWNoLmFwcC9hcGkvYXV0aC92YWxpZGF0ZS1hcGkta2V5XCIsXCJjbGllbnRcIjpcIlNUTElPU1wiLFwiYXBwVmVyc2lvblwiOm51bGwsXCJpcEFkZHJlc3NcIjpcIjEwNi41MS42NS4xNDJcIixcIm9wZXJhdGluZ1N5c3RlbVwiOm51bGwsXCJvcGVyYXRpbmdTeXN0ZW1WZXJzaW9uXCI6bnVsbCxcImRldmljZU1vZGVsXCI6bnVsbCxcImZpcmViYXNlVG9rZW5cIjpudWxsfSxcImFjY291bnRJZFwiOjM4MjMwNDIsXCJpc0FkbWluVXNlclwiOm51bGwsXCJzZXNzaW9uSWRcIjpudWxsLFwiY29udGV4dElkXCI6XCIxNzg0NWFmNC1jMGQ3LTQzNDItODUwMi0wODQzZTFhYmE4OWFcIixcImRvYlwiOm51bGwsXCJ1bmlxdWVVc2VybmFtZVwiOm51bGwsXCJ0aW1lWm9uZVwiOm51bGwsXCJyb2xlc1wiOm51bGwsXCJzaWduVXBUeXBlXCI6XCJFTUFJTFwiLFwibG9naW5JZGVudGlmaWVyXCI6XCJtYXRoQGdtYWlsLmNvbVwiLFwicGVyc29uYVwiOlwiQ1VTVE9NRVJcIixcImNsaWVudFwiOm51bGwsXCJicm93c2VyU2Vzc2lvblwiOm51bGx9IiwiaWF0IjoxNzczMzg4NTg2LCJleHAiOjE3NzM1NjEzODZ9.5yEajffw3Uifx8OiQHweg03_pEVrrPo27j_k-Mj0tTo
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "duration": 1800,
+    "guided": true,
+    "supportedLanguages": [
+        "en"
+    ],
+    "videoUrl": "https://d1m4wo00y9ipwm.cloudfront.net/workout/video/d65c5051-fd8a-45b7-9239-4d6e88ed5f0e_Problem monitor.mp4",
+    "equipmentType": "DEVICE",
+    "difficulty": "BEGINNER",
+    "type": "GYM",
+    "applicableClients": [
+        "STLIOS",
+        "STLANDROID"
+    ],
+    "stagesList": [
+        {
+            "nameTranslations": [
+                {
+                    "language": "en",
+                    "text": "Training"
+                },
+                {
+                    "language": "de",
+                    "text": "Training"
+                }
+            ],
+            "duration": 1800
+        }
+    ],
+    "imageList": [
+        {
+            "file": {
+                "name": "dark mode",
+                "description": "",
+                "url": "https://d1m4wo00y9ipwm.cloudfront.net/workout/image/5d4101ae-c8b8-4afe-912a-7b256e91a2aa_f4fa9580-5b6e-44f1-a7c4-011db9765c59_251216_Sportstech_Journey_Jens_Fischer_RUN.png",
+                "secured": ""
+            },
+            "type": "WORKOUT_IMAGE"
+        }
+    ],
+    "contentAccessTypes": [
+        "STLPLUS"
+    ],
+    "contentAccessLevel": 1,
+    "trainers": [
+        {
+            "id": "31"
+        }
+    ],
+    "descTranslations": [
+        {
+            "language": "en",
+            "text": "english"
+        },
+        {
+            "language": "de",
+            "text": "german"
+        }
+    ],
+    "titleTranslations": [
+        {
+            "language": "en",
+            "text": "Hill View"
+        },
+        {
+            "language": "de",
+            "text": "Aussicht auf die Hügel"
+        }
+    ],
+    "workoutActivityType": [
+        {
+            "id": 1
+        },
+        {
+            "id": 2
+        },
+        {
+            "id": 3
+        }
+    ],
+    "equipmentSubcategory": [
+        {
+            "id": 236
+        },
+        {
+            "id": 229
+        },
+        {
+            "id": 228
+        },
+        {
+            "id": 227
+        },
+        {
+            "id": 220
+        },
+        {
+            "id": 219
+        }
+    ]
+}
+API: Create GYM Workout | Time: 160ms | Status: 400
+Response Body: {"type":"about:blank","title":"Bad Request","status":400,"detail":"Failed to read request","instance":"/api/workout","properties":null}
+[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 3.333 s <<< FAILURE! -- in com.sportstech.api.tests.CreateWorkoutTest
+[ERROR] com.sportstech.api.tests.CreateWorkoutTest.testCreateLandscapeWorkout -- Time elapsed: 0.301 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: API call should return 200 OK ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:210)
+	at com.sportstech.api.tests.CreateWorkoutTest.testCreateLandscapeWorkout(CreateWorkoutTest.java:143)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:147)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:127)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:90)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:55)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:102)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:54)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:86)
+	at org.junit.platform.launcher.core.DefaultLauncherSession$DelegatingLauncher.execute(DefaultLauncherSession.java:86)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   CreateWorkoutTest.testCreateLandscapeWorkout:143 API call should return 200 OK ==> expected: <true> but was: <false>
+[INFO] 
+[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.244 s
+[INFO] Finished at: 2026-03-13T13:26:28+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.1.2:test (default-test) on project api-automation-framework: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /Volumes/Saurav_SSD/api-automation-framework/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

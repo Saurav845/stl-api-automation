@@ -1,0 +1,3 @@
+Endpoint : GET https://api-dev.sportstech.app/workout-mgmt-svc/api/workout?page=0&size=10&search=published%3Din%3D%28true%2Cfalse%29%3Btype%3Din%3D%28NORMAL%2CLANDSCAPE%2CGYM%29%3Bstatus%3D%3DACTIVE&sort=createdDate%2Cdesc
+Status   : 200
+Duration : 1643 ms

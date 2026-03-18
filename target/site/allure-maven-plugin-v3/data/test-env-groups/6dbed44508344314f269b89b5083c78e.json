@@ -1,0 +1,1 @@
+{"id":"6dbed44508344314f269b89b5083c78e","fullName":"com.sportstech.api.tests.AiCoachFeedbackTest.testSubmitFeedback","name":"testSubmitFeedback(int, int, List, String, String, String, String) [1] 4862, 10, [28, 30], THUMBS_DOWN, I am Iron man of sportstech, TONE, it is corrected now","status":"failed","testResultsByEnv":{"default":"8e7baee6df1ad69d0a917272a10e76cf"}}

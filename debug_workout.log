@@ -1,0 +1,214 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------< com.sportstech.api:api-automation-framework >-------------
+[INFO] Building api-automation-framework 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ api-automation-framework ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ api-automation-framework ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ api-automation-framework ---
+[INFO] Copying 3 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ api-automation-framework ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ api-automation-framework ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+[INFO] Running com.sportstech.api.tests.CustomWorkoutFlowTest
+DEBUG: ConfigLoader loaded env: 'staging'
+Request method:	POST
+Request URI:	https://api-staging.sportstech.app/auth-svc/api/mobile/account/login/customer
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=Dx6hs8uhnaxXDz8V5j2h7DxsgkD9EFt6Zj4ZUA2ymn3rXyg6kJbYw7drvjV2
+				x-stl-client=SGYM_PRO
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "signUpType": "EMAIL",
+    "authMethod": "PASSWORD",
+    "email": "soumyasauravp4@gmail.com",
+    "password": "Test@123",
+    "phoneCode": null,
+    "phone": null,
+    "otp": null,
+    "socialId": null
+}
+API: Login | Time: 837ms | Status: 200
+DEBUG: WorkoutClient instantiated.
+DEBUG: WorkoutClient baseUrl: https://api-staging.sportstech.app/workout-mgmt-svc
+DEBUG: WorkoutClient beaconBaseUrl: https://api-staging.sportstech.app/workout-beacon-svc
+Request method:	POST
+Request URI:	https://api-dev.sportstech.app/workout-mgmt-svc/api/mobile/sgym/custom/workout
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=Dx6hs8uhnaxXDz8V5j2h7DxsgkD9EFt6Zj4ZUA2ymn3rXyg6kJbYw7drvjV2
+				x-stl-client=SGYM_PRO
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjo0MTg2LFwidXNlck5hbWVcIjpcInNhdXJhdlwiLFwiZW1haWxcIjpcInNvdW15YXNhdXJhdnA0QGdtYWlsLmNvbVwiLFwiand0VG9rZW5cIjpudWxsLFwibGFuZ3VhZ2VcIjpcImVuXCIsXCJtb25nb0lkXCI6bnVsbCxcImJ1aWxkUGVybWlzc2lvblwiOm51bGwsXCJjb3VudHJ5XCI6bnVsbCxcImNvdW50cnlDb2RlXCI6XCJJTlwiLFwiYXV0aGVudGljYXRlZFwiOmZhbHNlLFwicmVmcmVzaGVkVG9rZW5cIjpudWxsLFwidXNlckFjdGl2aXR5RGF0YVwiOntcInVzZXJBY3Rpdml0eUlkXCI6bnVsbCxcInVybFwiOlwiUE9TVCBodHRwOi8vYXBpLXN0YWdpbmcuc3BvcnRzdGVjaC5hcHA6NDQzL2FwaS9hdXRoL3ZhbGlkYXRlLWFwaS1rZXlcIixcImNsaWVudFwiOlwiU0dZTV9QUk9cIixcImFwcFZlcnNpb25cIjpudWxsLFwiaXBBZGRyZXNzXCI6XCIxMDYuNTEuNjUuMTQyXCIsXCJvcGVyYXRpbmdTeXN0ZW1cIjpudWxsLFwib3BlcmF0aW5nU3lzdGVtVmVyc2lvblwiOm51bGwsXCJkZXZpY2VNb2RlbFwiOm51bGwsXCJmaXJlYmFzZVRva2VuXCI6bnVsbH0sXCJhY2NvdW50SWRcIjozNjI3LFwiaXNBZG1pblVzZXJcIjpudWxsLFwic2Vzc2lvbklkXCI6bnVsbCxcImNvbnRleHRJZFwiOlwiNjVkMDZhZWEtNTJlNy00Y2FjLWJhMjItYjQwZTRlN2FmODVmXCIsXCJkb2JcIjpudWxsLFwidW5pcXVlVXNlcm5hbWVcIjpudWxsLFwidGltZVpvbmVcIjpudWxsLFwicm9sZXNcIjpudWxsLFwic2lnblVwVHlwZVwiOlwiRU1BSUxcIixcImxvZ2luSWRlbnRpZmllclwiOlwic291bXlhc2F1cmF2cDRAZ21haWwuY29tXCIsXCJwZXJzb25hXCI6XCJDVVNUT01FUlwiLFwiY2xpZW50XCI6bnVsbCxcImJyb3dzZXJTZXNzaW9uXCI6bnVsbH0iLCJpYXQiOjE3NzAwMzg5NjksImV4cCI6MTc3MDIxMTc2OX0.CCDHSt2zbEdqD31LjXllSh2Z1GjgEGQAfzPthJ4L2h4
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "totalWorkouts": 4,
+    "status": "ACTIVE",
+    "iconValue": "lion",
+    "customWorkoutMappings": [
+        {
+            "workout": {
+                "id": 1302
+            },
+            "workoutSets": [
+                {
+                    "restTime": 5,
+                    "weight": 10.0,
+                    "setOrder": 1,
+                    "value": 40,
+                    "type": "COUNT"
+                },
+                {
+                    "restTime": 10,
+                    "weight": 20.0,
+                    "setOrder": 2,
+                    "value": 20,
+                    "type": "COUNT"
+                },
+                {
+                    "restTime": 5,
+                    "weight": 10.0,
+                    "setOrder": 3,
+                    "value": 20,
+                    "type": "COUNT"
+                },
+                {
+                    "restTime": 5,
+                    "weight": 10.0,
+                    "setOrder": 4,
+                    "value": 20,
+                    "type": "COUNT"
+                }
+            ]
+        },
+        {
+            "workout": {
+                "id": 1305
+            },
+            "workoutSets": [
+                {
+                    "restTime": 0,
+                    "weight": 0.0,
+                    "setOrder": 1,
+                    "value": 300,
+                    "type": "TIME"
+                },
+                {
+                    "restTime": 10,
+                    "weight": 20.0,
+                    "setOrder": 2,
+                    "value": 120,
+                    "type": "TIME"
+                },
+                {
+                    "restTime": 5,
+                    "weight": 10.0,
+                    "setOrder": 3,
+                    "value": 120,
+                    "type": "TIME"
+                }
+            ]
+        },
+        {
+            "workout": {
+                "id": 1303
+            },
+            "workoutSets": [
+                {
+                    "restTime": 90,
+                    "weight": 10.5,
+                    "setOrder": 1,
+                    "value": 0,
+                    "type": "COUNT"
+                },
+                {
+                    "restTime": 90,
+                    "weight": 55.0,
+                    "setOrder": 2,
+                    "value": 50,
+                    "type": "COUNT"
+                },
+                {
+                    "restTime": 120,
+                    "weight": 60.0,
+                    "setOrder": 3,
+                    "value": 8,
+                    "type": "COUNT"
+                }
+            ]
+        },
+        {
+            "workout": {
+                "id": 1304
+            },
+            "workoutSets": [
+                {
+                    "restTime": 20,
+                    "weight": 0.0,
+                    "setOrder": 1,
+                    "value": 15,
+                    "type": "COUNT"
+                },
+                {
+                    "restTime": 5,
+                    "weight": 0.0,
+                    "setOrder": 2,
+                    "value": 12,
+                    "type": "COUNT"
+                },
+                {
+                    "restTime": 5,
+                    "weight": 0.0,
+                    "setOrder": 3,
+                    "value": 12,
+                    "type": "COUNT"
+                }
+            ]
+        }
+    ],
+    "name": "Custom Workout Super Abs"
+}
+API: Create Custom Workout | Time: 170ms | Status: 401
+ERROR: Create Custom Workout failed. Body: 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.474 s -- in com.sportstech.api.tests.CustomWorkoutFlowTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.150 s
+[INFO] Finished at: 2026-02-02T18:59:30+05:30
+[INFO] ------------------------------------------------------------------------

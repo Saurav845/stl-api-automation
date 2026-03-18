@@ -1,0 +1,3 @@
+Endpoint : GET https://api-staging.sportstech.app/workout-mgmt-svc/api/mobile/workout/history/14379
+Status   : 200
+Duration : 2551 ms

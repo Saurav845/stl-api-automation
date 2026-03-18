@@ -1,0 +1,12 @@
+<!DOCTYPE aspectj PUBLIC "-//AspectJ//DTD//EN" "http://www.eclipse.org/aspectj/dtd/aspectj.dtd">
+<aspectj>
+    <weaver options="-verbose -showWeaveInfo">
+        <!-- Only weave classes in these packages to minimize performance impact -->
+        <include within="com.sportstech..*"/>
+        <include within="io.restassured..*"/>
+    </weaver>
+
+    <aspects>
+        <aspect name="com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect" />
+    </aspects>
+</aspectj>

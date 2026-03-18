@@ -1,0 +1,3 @@
+Endpoint : POST https://api-dev.sportstech.app/chat-mgmt-svc/api/ai-coach/feedback
+Status   : 200
+Duration : 207 ms

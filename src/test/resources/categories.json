@@ -1,0 +1,31 @@
+[
+  {
+    "name": "Ignored / Known Issues",
+    "matchedStatuses": ["skipped"]
+  },
+  {
+    "name": "Environment / Connectivity Issue",
+    "messageRegex": ".*(ConnectException|UnknownHostException|502 Bad Gateway|503 Service Unavailable).*",
+    "matchedStatuses": ["broken", "failed"]
+  },
+  {
+    "name": "Timeout / Performance",
+    "messageRegex": ".*(TimeoutException|SocketTimeoutException|timeout|took longer than expected).*",
+    "matchedStatuses": ["broken", "failed"]
+  },
+  {
+    "name": "Auth / Permissions",
+    "messageRegex": ".*(401 Unauthorized|403 Forbidden).*",
+    "matchedStatuses": ["failed", "broken"]
+  },
+  {
+    "name": "Product Bug",
+    "messageRegex": ".*(AssertionError|expected:.*but was:.*|500.*|Internal Server Error).*",
+    "matchedStatuses": ["failed"]
+  },
+  {
+    "name": "Test Bug / Framework Error",
+    "messageRegex": ".*(NullPointerException|IllegalArgumentException).*",
+    "matchedStatuses": ["broken"]
+  }
+]

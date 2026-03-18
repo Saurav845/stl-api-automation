@@ -1,0 +1,760 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.sportstech.api.tests.AiCoachFeedbackTest" time="4.263" tests="6" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/Volumes/Saurav_SSD/api-automation-framework/target/test-classes:/Volumes/Saurav_SSD/api-automation-framework/target/classes:/Users/soumyasaurav/.m2/repository/io/rest-assured/rest-assured/5.3.0/rest-assured-5.3.0.jar:/Users/soumyasaurav/.m2/repository/org/apache/groovy/groovy/4.0.6/groovy-4.0.6.jar:/Users/soumyasaurav/.m2/repository/org/apache/groovy/groovy-xml/4.0.6/groovy-xml-4.0.6.jar:/Users/soumyasaurav/.m2/repository/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar:/Users/soumyasaurav/.m2/repository/org/apache/httpcomponents/httpcore/4.4.13/httpcore-4.4.13.jar:/Users/soumyasaurav/.m2/repository/commons-logging/commons-logging/1.2/commons-logging-1.2.jar:/Users/soumyasaurav/.m2/repository/commons-codec/commons-codec/1.11/commons-codec-1.11.jar:/Users/soumyasaurav/.m2/repository/org/apache/httpcomponents/httpmime/4.5.13/httpmime-4.5.13.jar:/Users/soumyasaurav/.m2/repository/org/hamcrest/hamcrest/2.1/hamcrest-2.1.jar:/Users/soumyasaurav/.m2/repository/org/ccil/cowan/tagsoup/tagsoup/1.2.1/tagsoup-1.2.1.jar:/Users/soumyasaurav/.m2/repository/io/rest-assured/json-path/5.3.0/json-path-5.3.0.jar:/Users/soumyasaurav/.m2/repository/org/apache/groovy/groovy-json/4.0.6/groovy-json-4.0.6.jar:/Users/soumyasaurav/.m2/repository/io/rest-assured/rest-assured-common/5.3.0/rest-assured-common-5.3.0.jar:/Users/soumyasaurav/.m2/repository/io/rest-assured/xml-path/5.3.0/xml-path-5.3.0.jar:/Users/soumyasaurav/.m2/repository/io/rest-assured/json-schema-validator/5.3.0/json-schema-validator-5.3.0.jar:/Users/soumyasaurav/.m2/repository/com/github/java-json-tools/json-schema-validator/2.2.14/json-schema-validator-2.2.14.jar:/Users/soumyasaurav/.m2/repository/com/github/java-json-tools/jackson-coreutils-equivalence/1.0/jackson-coreutils-equivalence-1.0.jar:/Users/soumyasaurav/.m2/repository/com/github/java-json-tools/jackson-coreutils/2.0/jackson-coreutils-2.0.jar:/Users/soumyasaurav/.m2/repository/com/github/java-json-tools/msg-simple/1.2/msg-simple-1.2.jar:/Users/soumyasaurav/.m2/repository/com/github/java-json-tools/btf/1.3/btf-1.3.jar:/Users/soumyasaurav/.m2/repository/com/github/java-json-tools/json-schema-core/1.2.14/json-schema-core-1.2.14.jar:/Users/soumyasaurav/.m2/repository/com/github/java-json-tools/uri-template/0.10/uri-template-0.10.jar:/Users/soumyasaurav/.m2/repository/org/mozilla/rhino/1.7.7.2/rhino-1.7.7.2.jar:/Users/soumyasaurav/.m2/repository/com/sun/mail/mailapi/1.6.2/mailapi-1.6.2.jar:/Users/soumyasaurav/.m2/repository/joda-time/joda-time/2.10.5/joda-time-2.10.5.jar:/Users/soumyasaurav/.m2/repository/com/googlecode/libphonenumber/libphonenumber/8.11.1/libphonenumber-8.11.1.jar:/Users/soumyasaurav/.m2/repository/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar:/Users/soumyasaurav/.m2/repository/org/apache/kafka/kafka-clients/3.6.0/kafka-clients-3.6.0.jar:/Users/soumyasaurav/.m2/repository/com/github/luben/zstd-jni/1.5.5-1/zstd-jni-1.5.5-1.jar:/Users/soumyasaurav/.m2/repository/org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar:/Users/soumyasaurav/.m2/repository/org/xerial/snappy/snappy-java/1.1.10.4/snappy-java-1.1.10.4.jar:/Users/soumyasaurav/.m2/repository/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar:/Users/soumyasaurav/.m2/repository/org/awaitility/awaitility/4.2.0/awaitility-4.2.0.jar:/Users/soumyasaurav/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.0/junit-jupiter-api-5.10.0.jar:/Users/soumyasaurav/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/Users/soumyasaurav/.m2/repository/org/junit/platform/junit-platform-commons/1.10.0/junit-platform-commons-1.10.0.jar:/Users/soumyasaurav/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/soumyasaurav/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.0/junit-jupiter-engine-5.10.0.jar:/Users/soumyasaurav/.m2/repository/org/junit/platform/junit-platform-engine/1.10.0/junit-platform-engine-1.10.0.jar:/Users/soumyasaurav/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.0/junit-jupiter-params-5.10.0.jar:/Users/soumyasaurav/.m2/repository/org/junit/platform/junit-platform-suite/1.10.0/junit-platform-suite-1.10.0.jar:/Users/soumyasaurav/.m2/repository/org/junit/platform/junit-platform-suite-api/1.10.0/junit-platform-suite-api-1.10.0.jar:/Users/soumyasaurav/.m2/repository/org/junit/platform/junit-platform-suite-engine/1.10.0/junit-platform-suite-engine-1.10.0.jar:/Users/soumyasaurav/.m2/repository/org/junit/platform/junit-platform-suite-commons/1.10.0/junit-platform-suite-commons-1.10.0.jar:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit5/2.24.0/allure-junit5-2.24.0.jar:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-java-commons/2.24.0/allure-java-commons-2.24.0.jar:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-model/2.24.0/allure-model-2.24.0.jar:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-test-filter/2.24.0/allure-test-filter-2.24.0.jar:/Users/soumyasaurav/.m2/repository/org/junit/platform/junit-platform-launcher/1.9.2/junit-platform-launcher-1.9.2.jar:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-rest-assured/2.24.0/allure-rest-assured-2.24.0.jar:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-attachments/2.24.0/allure-attachments-2.24.0.jar:/Users/soumyasaurav/.m2/repository/org/freemarker/freemarker/2.3.31/freemarker-2.3.31.jar:/Users/soumyasaurav/.m2/repository/org/projectlombok/lombok/1.18.30/lombok-1.18.30.jar:/Users/soumyasaurav/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.15.2/jackson-databind-2.15.2.jar:/Users/soumyasaurav/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.15.2/jackson-annotations-2.15.2.jar:/Users/soumyasaurav/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.15.2/jackson-core-2.15.2.jar:/Users/soumyasaurav/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.15.2/jackson-datatype-jsr310-2.15.2.jar:/Users/soumyasaurav/.m2/repository/com/github/tomakehurst/wiremock-jre8/2.35.0/wiremock-jre8-2.35.0.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-server/9.4.49.v20220914/jetty-server-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/javax/servlet/javax.servlet-api/3.1.0/javax.servlet-api-3.1.0.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-http/9.4.49.v20220914/jetty-http-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-io/9.4.49.v20220914/jetty-io-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-servlet/9.4.49.v20220914/jetty-servlet-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-security/9.4.49.v20220914/jetty-security-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-util-ajax/9.4.49.v20220914/jetty-util-ajax-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-servlets/9.4.49.v20220914/jetty-servlets-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-continuation/9.4.49.v20220914/jetty-continuation-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-util/9.4.49.v20220914/jetty-util-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-webapp/9.4.49.v20220914/jetty-webapp-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-xml/9.4.49.v20220914/jetty-xml-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-proxy/9.4.49.v20220914/jetty-proxy-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-client/9.4.49.v20220914/jetty-client-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/http2/http2-server/9.4.49.v20220914/http2-server-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/http2/http2-common/9.4.49.v20220914/http2-common-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/http2/http2-hpack/9.4.49.v20220914/http2-hpack-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-alpn-server/9.4.49.v20220914/jetty-alpn-server-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-alpn-java-server/9.4.49.v20220914/jetty-alpn-java-server-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-alpn-openjdk8-server/9.4.49.v20220914/jetty-alpn-openjdk8-server-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-alpn-java-client/9.4.49.v20220914/jetty-alpn-java-client-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-alpn-client/9.4.49.v20220914/jetty-alpn-client-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-alpn-openjdk8-client/9.4.49.v20220914/jetty-alpn-openjdk8-client-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/com/google/guava/guava/31.1-jre/guava-31.1-jre.jar:/Users/soumyasaurav/.m2/repository/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar:/Users/soumyasaurav/.m2/repository/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/Users/soumyasaurav/.m2/repository/org/checkerframework/checker-qual/3.12.0/checker-qual-3.12.0.jar:/Users/soumyasaurav/.m2/repository/com/google/errorprone/error_prone_annotations/2.11.0/error_prone_annotations-2.11.0.jar:/Users/soumyasaurav/.m2/repository/com/google/j2objc/j2objc-annotations/1.3/j2objc-annotations-1.3.jar:/Users/soumyasaurav/.m2/repository/org/apache/httpcomponents/client5/httpclient5/5.1.3/httpclient5-5.1.3.jar:/Users/soumyasaurav/.m2/repository/org/apache/httpcomponents/core5/httpcore5/5.1.3/httpcore5-5.1.3.jar:/Users/soumyasaurav/.m2/repository/org/apache/httpcomponents/core5/httpcore5-h2/5.1.3/httpcore5-h2-5.1.3.jar:/Users/soumyasaurav/.m2/repository/org/xmlunit/xmlunit-core/2.9.0/xmlunit-core-2.9.0.jar:/Users/soumyasaurav/.m2/repository/jakarta/xml/bind/jakarta.xml.bind-api/2.3.3/jakarta.xml.bind-api-2.3.3.jar:/Users/soumyasaurav/.m2/repository/jakarta/activation/jakarta.activation-api/1.2.2/jakarta.activation-api-1.2.2.jar:/Users/soumyasaurav/.m2/repository/org/xmlunit/xmlunit-legacy/2.9.0/xmlunit-legacy-2.9.0.jar:/Users/soumyasaurav/.m2/repository/org/xmlunit/xmlunit-placeholders/2.9.0/xmlunit-placeholders-2.9.0.jar:/Users/soumyasaurav/.m2/repository/net/javacrumbs/json-unit/json-unit-core/2.36.0/json-unit-core-2.36.0.jar:/Users/soumyasaurav/.m2/repository/org/hamcrest/hamcrest-core/2.2/hamcrest-core-2.2.jar:/Users/soumyasaurav/.m2/repository/com/jayway/jsonpath/json-path/2.7.0/json-path-2.7.0.jar:/Users/soumyasaurav/.m2/repository/net/minidev/json-smart/2.4.7/json-smart-2.4.7.jar:/Users/soumyasaurav/.m2/repository/net/minidev/accessors-smart/2.4.7/accessors-smart-2.4.7.jar:/Users/soumyasaurav/.m2/repository/org/ow2/asm/asm/9.4/asm-9.4.jar:/Users/soumyasaurav/.m2/repository/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar:/Users/soumyasaurav/.m2/repository/org/apache/commons/commons-lang3/3.12.0/commons-lang3-3.12.0.jar:/Users/soumyasaurav/.m2/repository/com/github/jknack/handlebars/4.3.1/handlebars-4.3.1.jar:/Users/soumyasaurav/.m2/repository/com/github/jknack/handlebars-helpers/4.3.1/handlebars-helpers-4.3.1.jar:/Users/soumyasaurav/.m2/repository/commons-fileupload/commons-fileupload/1.4/commons-fileupload-1.4.jar:/Users/soumyasaurav/.m2/repository/commons-io/commons-io/2.11.0/commons-io-2.11.0.jar:/Users/soumyasaurav/.m2/repository/org/slf4j/slf4j-simple/2.0.7/slf4j-simple-2.0.7.jar:/Users/soumyasaurav/.m2/repository/org/aspectj/aspectjrt/1.9.20/aspectjrt-1.9.20.jar:/Users/soumyasaurav/.m2/repository/org/aspectj/aspectjweaver/1.9.20/aspectjweaver-1.9.20.jar:"/>
+    <property name="java.vm.vendor" value="Homebrew"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://github.com/Homebrew/homebrew-core/issues"/>
+    <property name="user.timezone" value="Asia/Kolkata"/>
+    <property name="os.name" value="Mac OS X"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="IN"/>
+    <property name="sun.boot.library.path" value="/opt/homebrew/Cellar/openjdk@21/21.0.7/libexec/openjdk.jdk/Contents/Home/lib"/>
+    <property name="sun.java.command" value="/Volumes/Saurav_SSD/api-automation-framework/target/surefire/surefirebooter-20260315194528419_3.jar /Volumes/Saurav_SSD/api-automation-framework/target/surefire 2026-03-15T19-45-28_386-jvmRun1 surefire-20260315194528419_1tmp surefire_0-20260315194528419_2tmp"/>
+    <property name="http.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="test" value="AiCoachFeedbackTest"/>
+    <property name="surefire.test.class.path" value="/Volumes/Saurav_SSD/api-automation-framework/target/test-classes:/Volumes/Saurav_SSD/api-automation-framework/target/classes:/Users/soumyasaurav/.m2/repository/io/rest-assured/rest-assured/5.3.0/rest-assured-5.3.0.jar:/Users/soumyasaurav/.m2/repository/org/apache/groovy/groovy/4.0.6/groovy-4.0.6.jar:/Users/soumyasaurav/.m2/repository/org/apache/groovy/groovy-xml/4.0.6/groovy-xml-4.0.6.jar:/Users/soumyasaurav/.m2/repository/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar:/Users/soumyasaurav/.m2/repository/org/apache/httpcomponents/httpcore/4.4.13/httpcore-4.4.13.jar:/Users/soumyasaurav/.m2/repository/commons-logging/commons-logging/1.2/commons-logging-1.2.jar:/Users/soumyasaurav/.m2/repository/commons-codec/commons-codec/1.11/commons-codec-1.11.jar:/Users/soumyasaurav/.m2/repository/org/apache/httpcomponents/httpmime/4.5.13/httpmime-4.5.13.jar:/Users/soumyasaurav/.m2/repository/org/hamcrest/hamcrest/2.1/hamcrest-2.1.jar:/Users/soumyasaurav/.m2/repository/org/ccil/cowan/tagsoup/tagsoup/1.2.1/tagsoup-1.2.1.jar:/Users/soumyasaurav/.m2/repository/io/rest-assured/json-path/5.3.0/json-path-5.3.0.jar:/Users/soumyasaurav/.m2/repository/org/apache/groovy/groovy-json/4.0.6/groovy-json-4.0.6.jar:/Users/soumyasaurav/.m2/repository/io/rest-assured/rest-assured-common/5.3.0/rest-assured-common-5.3.0.jar:/Users/soumyasaurav/.m2/repository/io/rest-assured/xml-path/5.3.0/xml-path-5.3.0.jar:/Users/soumyasaurav/.m2/repository/io/rest-assured/json-schema-validator/5.3.0/json-schema-validator-5.3.0.jar:/Users/soumyasaurav/.m2/repository/com/github/java-json-tools/json-schema-validator/2.2.14/json-schema-validator-2.2.14.jar:/Users/soumyasaurav/.m2/repository/com/github/java-json-tools/jackson-coreutils-equivalence/1.0/jackson-coreutils-equivalence-1.0.jar:/Users/soumyasaurav/.m2/repository/com/github/java-json-tools/jackson-coreutils/2.0/jackson-coreutils-2.0.jar:/Users/soumyasaurav/.m2/repository/com/github/java-json-tools/msg-simple/1.2/msg-simple-1.2.jar:/Users/soumyasaurav/.m2/repository/com/github/java-json-tools/btf/1.3/btf-1.3.jar:/Users/soumyasaurav/.m2/repository/com/github/java-json-tools/json-schema-core/1.2.14/json-schema-core-1.2.14.jar:/Users/soumyasaurav/.m2/repository/com/github/java-json-tools/uri-template/0.10/uri-template-0.10.jar:/Users/soumyasaurav/.m2/repository/org/mozilla/rhino/1.7.7.2/rhino-1.7.7.2.jar:/Users/soumyasaurav/.m2/repository/com/sun/mail/mailapi/1.6.2/mailapi-1.6.2.jar:/Users/soumyasaurav/.m2/repository/joda-time/joda-time/2.10.5/joda-time-2.10.5.jar:/Users/soumyasaurav/.m2/repository/com/googlecode/libphonenumber/libphonenumber/8.11.1/libphonenumber-8.11.1.jar:/Users/soumyasaurav/.m2/repository/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar:/Users/soumyasaurav/.m2/repository/org/apache/kafka/kafka-clients/3.6.0/kafka-clients-3.6.0.jar:/Users/soumyasaurav/.m2/repository/com/github/luben/zstd-jni/1.5.5-1/zstd-jni-1.5.5-1.jar:/Users/soumyasaurav/.m2/repository/org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar:/Users/soumyasaurav/.m2/repository/org/xerial/snappy/snappy-java/1.1.10.4/snappy-java-1.1.10.4.jar:/Users/soumyasaurav/.m2/repository/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar:/Users/soumyasaurav/.m2/repository/org/awaitility/awaitility/4.2.0/awaitility-4.2.0.jar:/Users/soumyasaurav/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.0/junit-jupiter-api-5.10.0.jar:/Users/soumyasaurav/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/Users/soumyasaurav/.m2/repository/org/junit/platform/junit-platform-commons/1.10.0/junit-platform-commons-1.10.0.jar:/Users/soumyasaurav/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/soumyasaurav/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.0/junit-jupiter-engine-5.10.0.jar:/Users/soumyasaurav/.m2/repository/org/junit/platform/junit-platform-engine/1.10.0/junit-platform-engine-1.10.0.jar:/Users/soumyasaurav/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.0/junit-jupiter-params-5.10.0.jar:/Users/soumyasaurav/.m2/repository/org/junit/platform/junit-platform-suite/1.10.0/junit-platform-suite-1.10.0.jar:/Users/soumyasaurav/.m2/repository/org/junit/platform/junit-platform-suite-api/1.10.0/junit-platform-suite-api-1.10.0.jar:/Users/soumyasaurav/.m2/repository/org/junit/platform/junit-platform-suite-engine/1.10.0/junit-platform-suite-engine-1.10.0.jar:/Users/soumyasaurav/.m2/repository/org/junit/platform/junit-platform-suite-commons/1.10.0/junit-platform-suite-commons-1.10.0.jar:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit5/2.24.0/allure-junit5-2.24.0.jar:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-java-commons/2.24.0/allure-java-commons-2.24.0.jar:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-model/2.24.0/allure-model-2.24.0.jar:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-test-filter/2.24.0/allure-test-filter-2.24.0.jar:/Users/soumyasaurav/.m2/repository/org/junit/platform/junit-platform-launcher/1.9.2/junit-platform-launcher-1.9.2.jar:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-rest-assured/2.24.0/allure-rest-assured-2.24.0.jar:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-attachments/2.24.0/allure-attachments-2.24.0.jar:/Users/soumyasaurav/.m2/repository/org/freemarker/freemarker/2.3.31/freemarker-2.3.31.jar:/Users/soumyasaurav/.m2/repository/org/projectlombok/lombok/1.18.30/lombok-1.18.30.jar:/Users/soumyasaurav/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.15.2/jackson-databind-2.15.2.jar:/Users/soumyasaurav/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.15.2/jackson-annotations-2.15.2.jar:/Users/soumyasaurav/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.15.2/jackson-core-2.15.2.jar:/Users/soumyasaurav/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.15.2/jackson-datatype-jsr310-2.15.2.jar:/Users/soumyasaurav/.m2/repository/com/github/tomakehurst/wiremock-jre8/2.35.0/wiremock-jre8-2.35.0.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-server/9.4.49.v20220914/jetty-server-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/javax/servlet/javax.servlet-api/3.1.0/javax.servlet-api-3.1.0.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-http/9.4.49.v20220914/jetty-http-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-io/9.4.49.v20220914/jetty-io-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-servlet/9.4.49.v20220914/jetty-servlet-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-security/9.4.49.v20220914/jetty-security-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-util-ajax/9.4.49.v20220914/jetty-util-ajax-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-servlets/9.4.49.v20220914/jetty-servlets-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-continuation/9.4.49.v20220914/jetty-continuation-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-util/9.4.49.v20220914/jetty-util-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-webapp/9.4.49.v20220914/jetty-webapp-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-xml/9.4.49.v20220914/jetty-xml-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-proxy/9.4.49.v20220914/jetty-proxy-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-client/9.4.49.v20220914/jetty-client-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/http2/http2-server/9.4.49.v20220914/http2-server-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/http2/http2-common/9.4.49.v20220914/http2-common-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/http2/http2-hpack/9.4.49.v20220914/http2-hpack-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-alpn-server/9.4.49.v20220914/jetty-alpn-server-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-alpn-java-server/9.4.49.v20220914/jetty-alpn-java-server-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-alpn-openjdk8-server/9.4.49.v20220914/jetty-alpn-openjdk8-server-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-alpn-java-client/9.4.49.v20220914/jetty-alpn-java-client-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-alpn-client/9.4.49.v20220914/jetty-alpn-client-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/org/eclipse/jetty/jetty-alpn-openjdk8-client/9.4.49.v20220914/jetty-alpn-openjdk8-client-9.4.49.v20220914.jar:/Users/soumyasaurav/.m2/repository/com/google/guava/guava/31.1-jre/guava-31.1-jre.jar:/Users/soumyasaurav/.m2/repository/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar:/Users/soumyasaurav/.m2/repository/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/Users/soumyasaurav/.m2/repository/org/checkerframework/checker-qual/3.12.0/checker-qual-3.12.0.jar:/Users/soumyasaurav/.m2/repository/com/google/errorprone/error_prone_annotations/2.11.0/error_prone_annotations-2.11.0.jar:/Users/soumyasaurav/.m2/repository/com/google/j2objc/j2objc-annotations/1.3/j2objc-annotations-1.3.jar:/Users/soumyasaurav/.m2/repository/org/apache/httpcomponents/client5/httpclient5/5.1.3/httpclient5-5.1.3.jar:/Users/soumyasaurav/.m2/repository/org/apache/httpcomponents/core5/httpcore5/5.1.3/httpcore5-5.1.3.jar:/Users/soumyasaurav/.m2/repository/org/apache/httpcomponents/core5/httpcore5-h2/5.1.3/httpcore5-h2-5.1.3.jar:/Users/soumyasaurav/.m2/repository/org/xmlunit/xmlunit-core/2.9.0/xmlunit-core-2.9.0.jar:/Users/soumyasaurav/.m2/repository/jakarta/xml/bind/jakarta.xml.bind-api/2.3.3/jakarta.xml.bind-api-2.3.3.jar:/Users/soumyasaurav/.m2/repository/jakarta/activation/jakarta.activation-api/1.2.2/jakarta.activation-api-1.2.2.jar:/Users/soumyasaurav/.m2/repository/org/xmlunit/xmlunit-legacy/2.9.0/xmlunit-legacy-2.9.0.jar:/Users/soumyasaurav/.m2/repository/org/xmlunit/xmlunit-placeholders/2.9.0/xmlunit-placeholders-2.9.0.jar:/Users/soumyasaurav/.m2/repository/net/javacrumbs/json-unit/json-unit-core/2.36.0/json-unit-core-2.36.0.jar:/Users/soumyasaurav/.m2/repository/org/hamcrest/hamcrest-core/2.2/hamcrest-core-2.2.jar:/Users/soumyasaurav/.m2/repository/com/jayway/jsonpath/json-path/2.7.0/json-path-2.7.0.jar:/Users/soumyasaurav/.m2/repository/net/minidev/json-smart/2.4.7/json-smart-2.4.7.jar:/Users/soumyasaurav/.m2/repository/net/minidev/accessors-smart/2.4.7/accessors-smart-2.4.7.jar:/Users/soumyasaurav/.m2/repository/org/ow2/asm/asm/9.4/asm-9.4.jar:/Users/soumyasaurav/.m2/repository/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar:/Users/soumyasaurav/.m2/repository/org/apache/commons/commons-lang3/3.12.0/commons-lang3-3.12.0.jar:/Users/soumyasaurav/.m2/repository/com/github/jknack/handlebars/4.3.1/handlebars-4.3.1.jar:/Users/soumyasaurav/.m2/repository/com/github/jknack/handlebars-helpers/4.3.1/handlebars-helpers-4.3.1.jar:/Users/soumyasaurav/.m2/repository/commons-fileupload/commons-fileupload/1.4/commons-fileupload-1.4.jar:/Users/soumyasaurav/.m2/repository/commons-io/commons-io/2.11.0/commons-io-2.11.0.jar:/Users/soumyasaurav/.m2/repository/org/slf4j/slf4j-simple/2.0.7/slf4j-simple-2.0.7.jar:/Users/soumyasaurav/.m2/repository/org/aspectj/aspectjrt/1.9.20/aspectjrt-1.9.20.jar:/Users/soumyasaurav/.m2/repository/org/aspectj/aspectjweaver/1.9.20/aspectjweaver-1.9.20.jar:"/>
+    <property name="allure.results.directory" value="/Volumes/Saurav_SSD/api-automation-framework/target/allure-results"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/Users/soumyasaurav"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-04-15"/>
+    <property name="java.home" value="/opt/homebrew/Cellar/openjdk@21/21.0.7/libexec/openjdk.jdk/Contents/Home"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/Volumes/Saurav_SSD/api-automation-framework"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="app.env" value=""/>
+    <property name="apple.awt.application.name" value="ForkedBooter"/>
+    <property name="surefire.real.class.path" value="/Volumes/Saurav_SSD/api-automation-framework/target/surefire/surefirebooter-20260315194528419_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="ftp.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="java.runtime.version" value="21.0.7"/>
+    <property name="user.name" value="soumyasaurav"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="26.3.1"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Homebrew"/>
+    <property name="localRepository" value="/Users/soumyasaurav/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/Homebrew/homebrew-core/issues"/>
+    <property name="java.io.tmpdir" value="/var/folders/5m/n9cqmw5d0qldxkv2q0mndbww0000gp/T/"/>
+    <property name="java.version" value="21.0.7"/>
+    <property name="user.dir" value="/Volumes/Saurav_SSD/api-automation-framework"/>
+    <property name="os.arch" value="aarch64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="env" value="staging"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/Users/soumyasaurav/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Homebrew"/>
+    <property name="java.vm.version" value="21.0.7"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeBig"/>
+    <property name="socksNonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="java.class.version" value="65.0"/>
+  </properties>
+  <testcase name="testPartialSearch" classname="com.sportstech.api.tests.AiCoachFeedbackTest" time="0.403">
+    <system-out><![CDATA[Request method:	POST
+Request URI:	https://api-staging.sportstech.app/auth-svc/api/mobile/account/login/customer
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=Dx6hs8uhnaxXDz8V5j2h7DxsgkD9EFt6Zj4ZUA2ymn3rXyg6kJbYw7drvjV2
+				x-stl-client=STLIOS
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "signUpType": "EMAIL",
+    "authMethod": "PASSWORD",
+    "email": "io@gmail.com",
+    "password": "Test@321",
+    "phoneCode": null,
+    "phone": null,
+    "otp": null,
+    "socialId": null
+}
+API: Login | Time: 1003ms | Status: 200
+Request method:	GET
+Request URI:	https://api-staging.sportstech.app/chat-mgmt-svc/api/ai-coach/feedback?page=0&size=30&sort=createdDate%2Cdesc&search=user.id%3D%3D140
+Proxy:			<none>
+Request params:	<none>
+Query params:	page=0
+				size=30
+				sort=createdDate,desc
+				search=user.id==140
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=Dx6hs8uhnaxXDz8V5j2h7DxsgkD9EFt6Zj4ZUA2ymn3rXyg6kJbYw7drvjV2
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjo0ODYyLFwidXNlck5hbWVcIjpcIlwiLFwiZW1haWxcIjpcImlvQGdtYWlsLmNvbVwiLFwiand0VG9rZW5cIjpudWxsLFwibGFuZ3VhZ2VcIjpcImVuXCIsXCJtb25nb0lkXCI6bnVsbCxcImJ1aWxkUGVybWlzc2lvblwiOm51bGwsXCJjb3VudHJ5XCI6bnVsbCxcImNvdW50cnlDb2RlXCI6XCJJTlwiLFwiYXV0aGVudGljYXRlZFwiOmZhbHNlLFwicmVmcmVzaGVkVG9rZW5cIjpudWxsLFwidXNlckFjdGl2aXR5RGF0YVwiOntcInVzZXJBY3Rpdml0eUlkXCI6bnVsbCxcInVybFwiOlwiUE9TVCBodHRwOi8vYXBpLXN0YWdpbmcuc3BvcnRzdGVjaC5hcHA6NDQzL2FwaS9hdXRoL3ZhbGlkYXRlLWFwaS1rZXlcIixcImNsaWVudFwiOlwiU1RMSU9TXCIsXCJhcHBWZXJzaW9uXCI6bnVsbCxcImlwQWRkcmVzc1wiOlwiNDkuMjA3LjIzNi4zMVwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6NDI1NSxcImlzQWRtaW5Vc2VyXCI6bnVsbCxcInNlc3Npb25JZFwiOm51bGwsXCJjb250ZXh0SWRcIjpcIjUxZmExYjYwLTQxMTUtNGNhYy04YjhiLWRiNWYxMDJiMzg1MVwiLFwiZG9iXCI6bnVsbCxcInVuaXF1ZVVzZXJuYW1lXCI6bnVsbCxcInRpbWVab25lXCI6bnVsbCxcInJvbGVzXCI6bnVsbCxcInNpZ25VcFR5cGVcIjpcIkVNQUlMXCIsXCJsb2dpbklkZW50aWZpZXJcIjpcImlvQGdtYWlsLmNvbVwiLFwicGVyc29uYVwiOlwiQ1VTVE9NRVJcIixcImNsaWVudFwiOm51bGwsXCJicm93c2VyU2Vzc2lvblwiOm51bGx9IiwiaWF0IjoxNzczNTg0MTMwLCJleHAiOjE3NzM3NTY5MzB9.N_H4iEWOD3vhixRb_HJe-UTRx_8aKdYEhiyHwVpWqi0
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:			<none>
+API: Partial search feedback | Time: 345ms | Status: 200
+]]></system-out>
+    <system-err><![CDATA[SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+[CallSiteClassLoader@6b3f6585] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@6b3f6585] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@6b3f6585
+[CallSiteClassLoader@6b3f6585] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@6b3f6585] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@6b3f6585] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@6b3f6585] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@6b3f6585] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@41bb1f09] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@41bb1f09] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@41bb1f09
+[CallSiteClassLoader@41bb1f09] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@41bb1f09] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@41bb1f09] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@41bb1f09] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@41bb1f09] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@45d7495e] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@45d7495e] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@45d7495e
+[CallSiteClassLoader@45d7495e] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@45d7495e] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@45d7495e] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@45d7495e] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@45d7495e] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@3d033453] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@3d033453] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@3d033453
+[CallSiteClassLoader@3d033453] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@3d033453] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@3d033453] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@3d033453] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@3d033453] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@2af9a5ef] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@2af9a5ef] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@2af9a5ef
+[CallSiteClassLoader@2af9a5ef] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@2af9a5ef] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@2af9a5ef] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@2af9a5ef] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@2af9a5ef] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@5408d4b3] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@5408d4b3] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@5408d4b3
+[CallSiteClassLoader@5408d4b3] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@5408d4b3] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@5408d4b3] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@5408d4b3] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@5408d4b3] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@5df64b2a] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@5df64b2a] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@5df64b2a
+[CallSiteClassLoader@5df64b2a] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@5df64b2a] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@5df64b2a] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@5df64b2a] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@5df64b2a] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@20864cd1] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@20864cd1] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@20864cd1
+[CallSiteClassLoader@20864cd1] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@20864cd1] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@20864cd1] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@20864cd1] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@20864cd1] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@5834198f] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@5834198f] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@5834198f
+[CallSiteClassLoader@5834198f] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@5834198f] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@5834198f] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@5834198f] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@5834198f] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@778c2e7c] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@778c2e7c] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@778c2e7c
+[CallSiteClassLoader@778c2e7c] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@778c2e7c] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@778c2e7c] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@778c2e7c] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@778c2e7c] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@3ff8a3ad] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@3ff8a3ad] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@3ff8a3ad
+[CallSiteClassLoader@3ff8a3ad] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@3ff8a3ad] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@3ff8a3ad] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@3ff8a3ad] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@3ff8a3ad] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@4e8d9bb6] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@4e8d9bb6] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@4e8d9bb6
+[CallSiteClassLoader@4e8d9bb6] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@4e8d9bb6] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@4e8d9bb6] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@4e8d9bb6] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@4e8d9bb6] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@1fa9692b] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@1fa9692b] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@1fa9692b
+[CallSiteClassLoader@1fa9692b] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@1fa9692b] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@1fa9692b] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@1fa9692b] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@1fa9692b] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@79e2606f] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@79e2606f] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@79e2606f
+[CallSiteClassLoader@79e2606f] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@79e2606f] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@79e2606f] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@79e2606f] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@79e2606f] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@3ccfac29] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@3ccfac29] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@3ccfac29
+[CallSiteClassLoader@3ccfac29] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@3ccfac29] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@3ccfac29] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@3ccfac29] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@3ccfac29] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@305881b8] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@305881b8] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@305881b8
+[CallSiteClassLoader@305881b8] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@305881b8] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@305881b8] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@305881b8] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@305881b8] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@2a65e237] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@2a65e237] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@2a65e237
+[CallSiteClassLoader@2a65e237] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@2a65e237] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@2a65e237] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@2a65e237] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@2a65e237] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@59b98ad1] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@59b98ad1] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@59b98ad1
+[CallSiteClassLoader@59b98ad1] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@59b98ad1] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@59b98ad1] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@59b98ad1] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@59b98ad1] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@f237ae7] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@f237ae7] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@f237ae7
+[CallSiteClassLoader@f237ae7] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@f237ae7] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@f237ae7] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@f237ae7] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@f237ae7] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@71668a67] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@71668a67] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@71668a67
+[CallSiteClassLoader@71668a67] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@71668a67] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@71668a67] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@71668a67] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@71668a67] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@5eee3da9] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@5eee3da9] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@5eee3da9
+[CallSiteClassLoader@5eee3da9] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@5eee3da9] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@5eee3da9] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@5eee3da9] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@5eee3da9] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@12e2f5ab] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@12e2f5ab] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@12e2f5ab
+[CallSiteClassLoader@12e2f5ab] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@12e2f5ab] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@12e2f5ab] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@12e2f5ab] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@12e2f5ab] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@2ca1e49a] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@2ca1e49a] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@2ca1e49a
+[CallSiteClassLoader@2ca1e49a] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@2ca1e49a] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@2ca1e49a] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@2ca1e49a] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@2ca1e49a] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@5dd3727c] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@5dd3727c] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@5dd3727c
+[CallSiteClassLoader@5dd3727c] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@5dd3727c] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@5dd3727c] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@5dd3727c] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@5dd3727c] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@29a1ec65] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@29a1ec65] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@29a1ec65
+[CallSiteClassLoader@29a1ec65] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@29a1ec65] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@29a1ec65] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@29a1ec65] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@29a1ec65] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@19d76106] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@19d76106] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@19d76106
+[CallSiteClassLoader@19d76106] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@19d76106] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@19d76106] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@19d76106] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@19d76106] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@5e1a7d3] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@5e1a7d3] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@5e1a7d3
+[CallSiteClassLoader@5e1a7d3] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@5e1a7d3] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@5e1a7d3] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@5e1a7d3] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@5e1a7d3] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@13047d3d] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@13047d3d] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@13047d3d
+[CallSiteClassLoader@13047d3d] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@13047d3d] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@13047d3d] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@13047d3d] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@13047d3d] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@70819ba8] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@70819ba8] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@70819ba8
+[CallSiteClassLoader@70819ba8] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@70819ba8] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@70819ba8] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@70819ba8] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@70819ba8] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@4be7acd9] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@4be7acd9] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@4be7acd9
+[CallSiteClassLoader@4be7acd9] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@4be7acd9] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@4be7acd9] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@4be7acd9] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@4be7acd9] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@38445703] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@38445703] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@38445703
+[CallSiteClassLoader@38445703] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@38445703] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@38445703] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@38445703] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@38445703] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@6f89ad03] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@6f89ad03] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@6f89ad03
+[CallSiteClassLoader@6f89ad03] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@6f89ad03] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@6f89ad03] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@6f89ad03] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@6f89ad03] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@2c451c4a] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@2c451c4a] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@2c451c4a
+[CallSiteClassLoader@2c451c4a] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@2c451c4a] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@2c451c4a] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@2c451c4a] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@2c451c4a] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@3462e99a] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@3462e99a] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@3462e99a
+[CallSiteClassLoader@3462e99a] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@3462e99a] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@3462e99a] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@3462e99a] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@3462e99a] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@2e09e367] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@2e09e367] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@2e09e367
+[CallSiteClassLoader@2e09e367] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@2e09e367] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@2e09e367] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@2e09e367] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@2e09e367] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@6fd2acf5] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@6fd2acf5] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@6fd2acf5
+[CallSiteClassLoader@6fd2acf5] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@6fd2acf5] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@6fd2acf5] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@6fd2acf5] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@6fd2acf5] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@73818435] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@73818435] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@73818435
+[CallSiteClassLoader@73818435] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@73818435] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@73818435] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@73818435] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@73818435] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@7533923b] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@7533923b] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@7533923b
+[CallSiteClassLoader@7533923b] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@7533923b] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@7533923b] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@7533923b] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@7533923b] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@37f627d0] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@37f627d0] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@37f627d0
+[CallSiteClassLoader@37f627d0] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@37f627d0] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@37f627d0] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@37f627d0] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@37f627d0] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@6d94a966] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@6d94a966] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@6d94a966
+[CallSiteClassLoader@6d94a966] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@6d94a966] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@6d94a966] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@6d94a966] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@6d94a966] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@35d145fb] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@35d145fb] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@35d145fb
+[CallSiteClassLoader@35d145fb] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@35d145fb] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@35d145fb] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@35d145fb] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@35d145fb] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@499445d2] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@499445d2] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@499445d2
+[CallSiteClassLoader@499445d2] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@499445d2] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@499445d2] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@499445d2] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@499445d2] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@53cb9b1] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@53cb9b1] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@53cb9b1
+[CallSiteClassLoader@53cb9b1] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@53cb9b1] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@53cb9b1] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@53cb9b1] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@53cb9b1] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@46067a74] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@46067a74] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@46067a74
+[CallSiteClassLoader@46067a74] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@46067a74] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@46067a74] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@46067a74] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@46067a74] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@6fe33512] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@6fe33512] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@6fe33512
+[CallSiteClassLoader@6fe33512] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@6fe33512] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@6fe33512] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@6fe33512] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@6fe33512] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@48f95f96] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@48f95f96] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@48f95f96
+[CallSiteClassLoader@48f95f96] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@48f95f96] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@48f95f96] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@48f95f96] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@48f95f96] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@41041c31] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@41041c31] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@41041c31
+[CallSiteClassLoader@41041c31] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@41041c31] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@41041c31] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@41041c31] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@41041c31] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@1ff52a71] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@1ff52a71] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@1ff52a71
+[CallSiteClassLoader@1ff52a71] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@1ff52a71] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@1ff52a71] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@1ff52a71] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@1ff52a71] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@7c855ef0] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@7c855ef0] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@7c855ef0
+[CallSiteClassLoader@7c855ef0] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@7c855ef0] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@7c855ef0] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@7c855ef0] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@7c855ef0] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@5ff12345] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@5ff12345] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@5ff12345
+[CallSiteClassLoader@5ff12345] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@5ff12345] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@5ff12345] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@5ff12345] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@5ff12345] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@34714012] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@34714012] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@34714012
+[CallSiteClassLoader@34714012] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@34714012] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@34714012] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@34714012] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@34714012] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@a47a011] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@a47a011] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@a47a011
+[CallSiteClassLoader@a47a011] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@a47a011] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@a47a011] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@a47a011] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@a47a011] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@174e5929] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@174e5929] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@174e5929
+[CallSiteClassLoader@174e5929] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@174e5929] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@174e5929] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@174e5929] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@174e5929] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@4cd13fad] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@4cd13fad] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@4cd13fad
+[CallSiteClassLoader@4cd13fad] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@4cd13fad] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@4cd13fad] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@4cd13fad] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@4cd13fad] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@33ac7934] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@33ac7934] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@33ac7934
+[CallSiteClassLoader@33ac7934] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@33ac7934] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@33ac7934] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@33ac7934] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@33ac7934] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@3071d086] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@3071d086] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@3071d086
+[CallSiteClassLoader@3071d086] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@3071d086] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@3071d086] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@3071d086] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@3071d086] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@75eca6d8] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@75eca6d8] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@75eca6d8
+[CallSiteClassLoader@75eca6d8] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@75eca6d8] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@75eca6d8] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@75eca6d8] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@75eca6d8] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@3eb29382] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@3eb29382] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@3eb29382
+[CallSiteClassLoader@3eb29382] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@3eb29382] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@3eb29382] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@3eb29382] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@3eb29382] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@5c6ee543] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@5c6ee543] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@5c6ee543
+[CallSiteClassLoader@5c6ee543] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@5c6ee543] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@5c6ee543] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@5c6ee543] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@5c6ee543] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@1f4083ac] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@1f4083ac] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@1f4083ac
+[CallSiteClassLoader@1f4083ac] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@1f4083ac] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@1f4083ac] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@1f4083ac] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@1f4083ac] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@6bf27411] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@6bf27411] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@6bf27411
+[CallSiteClassLoader@6bf27411] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@6bf27411] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@6bf27411] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@6bf27411] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@6bf27411] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@1ffe7c42] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@1ffe7c42] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@1ffe7c42
+[CallSiteClassLoader@1ffe7c42] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@1ffe7c42] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@1ffe7c42] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@1ffe7c42] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@1ffe7c42] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@1a920154] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@1a920154] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@1a920154
+[CallSiteClassLoader@1a920154] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@1a920154] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@1a920154] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@1a920154] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@1a920154] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@795ce9b5] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@795ce9b5] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@795ce9b5
+[CallSiteClassLoader@795ce9b5] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@795ce9b5] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@795ce9b5] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@795ce9b5] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@795ce9b5] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@2778a7c3] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@2778a7c3] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@2778a7c3
+[CallSiteClassLoader@2778a7c3] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@2778a7c3] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@2778a7c3] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@2778a7c3] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@2778a7c3] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@261d7ee2] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@261d7ee2] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@261d7ee2
+[CallSiteClassLoader@261d7ee2] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@261d7ee2] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@261d7ee2] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@261d7ee2] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@261d7ee2] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@7a8316fa] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@7a8316fa] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@7a8316fa
+[CallSiteClassLoader@7a8316fa] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@7a8316fa] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@7a8316fa] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@7a8316fa] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@7a8316fa] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@a589070] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@a589070] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@a589070
+[CallSiteClassLoader@a589070] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@a589070] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@a589070] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@a589070] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@a589070] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@6789b471] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@6789b471] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@6789b471
+[CallSiteClassLoader@6789b471] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@6789b471] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@6789b471] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@6789b471] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@6789b471] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@5e888fba] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@5e888fba] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@5e888fba
+[CallSiteClassLoader@5e888fba] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@5e888fba] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@5e888fba] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@5e888fba] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@5e888fba] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@415cb259] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@415cb259] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@415cb259
+[CallSiteClassLoader@415cb259] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@415cb259] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@415cb259] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@415cb259] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@415cb259] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[InnerLoader@5118c7fb] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[InnerLoader@5118c7fb] info register classloader groovy.lang.GroovyClassLoader$InnerLoader@5118c7fb
+[InnerLoader@5118c7fb] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[InnerLoader@5118c7fb] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[InnerLoader@5118c7fb] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[InnerLoader@5118c7fb] info register aspect io.qameta.allure.aspects.StepsAspects
+[InnerLoader@5118c7fb] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@6c524a7f] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@6c524a7f] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@6c524a7f
+[CallSiteClassLoader@6c524a7f] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@6c524a7f] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@6c524a7f] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@6c524a7f] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@6c524a7f] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@5ac25491] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@5ac25491] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@5ac25491
+[CallSiteClassLoader@5ac25491] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@5ac25491] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@5ac25491] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@5ac25491] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@5ac25491] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@69c413f7] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@69c413f7] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@69c413f7
+[CallSiteClassLoader@69c413f7] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@69c413f7] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@69c413f7] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@69c413f7] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@69c413f7] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+[CallSiteClassLoader@1a2bcce1] info AspectJ Weaver Version 1.9.20 built on Tuesday Aug 15, 2023 at 23:35:34 PDT
+[CallSiteClassLoader@1a2bcce1] info register classloader org.codehaus.groovy.runtime.callsite.CallSiteClassLoader@1a2bcce1
+[CallSiteClassLoader@1a2bcce1] info using configuration /Volumes/Saurav_SSD/api-automation-framework/target/classes/META-INF/aop.xml
+[CallSiteClassLoader@1a2bcce1] info using configuration file:/Users/soumyasaurav/.m2/repository/io/qameta/allure/allure-junit-platform/2.24.0/allure-junit-platform-2.24.0.jar!/META-INF/aop-ajc.xml
+[CallSiteClassLoader@1a2bcce1] info register aspect com.sportstech.api.addon.healing.aspect.RestAssuredHealingAspect
+[CallSiteClassLoader@1a2bcce1] info register aspect io.qameta.allure.aspects.StepsAspects
+[CallSiteClassLoader@1a2bcce1] info register aspect io.qameta.allure.aspects.AttachmentsAspects
+]]></system-err>
+  </testcase>
+  <testcase name="testGetRecentFeedbackLog(int, int, List, String, String, String, String)[1]" classname="com.sportstech.api.tests.AiCoachFeedbackTest" time="0.281">
+    <system-out><![CDATA[Request method:	GET
+Request URI:	https://api-staging.sportstech.app/chat-mgmt-svc/api/ai-coach/feedback/recent-feedback/4862
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	userId=4862
+Headers:		x-api-key=Dx6hs8uhnaxXDz8V5j2h7DxsgkD9EFt6Zj4ZUA2ymn3rXyg6kJbYw7drvjV2
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjo0ODYyLFwidXNlck5hbWVcIjpcIlwiLFwiZW1haWxcIjpcImlvQGdtYWlsLmNvbVwiLFwiand0VG9rZW5cIjpudWxsLFwibGFuZ3VhZ2VcIjpcImVuXCIsXCJtb25nb0lkXCI6bnVsbCxcImJ1aWxkUGVybWlzc2lvblwiOm51bGwsXCJjb3VudHJ5XCI6bnVsbCxcImNvdW50cnlDb2RlXCI6XCJJTlwiLFwiYXV0aGVudGljYXRlZFwiOmZhbHNlLFwicmVmcmVzaGVkVG9rZW5cIjpudWxsLFwidXNlckFjdGl2aXR5RGF0YVwiOntcInVzZXJBY3Rpdml0eUlkXCI6bnVsbCxcInVybFwiOlwiUE9TVCBodHRwOi8vYXBpLXN0YWdpbmcuc3BvcnRzdGVjaC5hcHA6NDQzL2FwaS9hdXRoL3ZhbGlkYXRlLWFwaS1rZXlcIixcImNsaWVudFwiOlwiU1RMSU9TXCIsXCJhcHBWZXJzaW9uXCI6bnVsbCxcImlwQWRkcmVzc1wiOlwiNDkuMjA3LjIzNi4zMVwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6NDI1NSxcImlzQWRtaW5Vc2VyXCI6bnVsbCxcInNlc3Npb25JZFwiOm51bGwsXCJjb250ZXh0SWRcIjpcIjUxZmExYjYwLTQxMTUtNGNhYy04YjhiLWRiNWYxMDJiMzg1MVwiLFwiZG9iXCI6bnVsbCxcInVuaXF1ZVVzZXJuYW1lXCI6bnVsbCxcInRpbWVab25lXCI6bnVsbCxcInJvbGVzXCI6bnVsbCxcInNpZ25VcFR5cGVcIjpcIkVNQUlMXCIsXCJsb2dpbklkZW50aWZpZXJcIjpcImlvQGdtYWlsLmNvbVwiLFwicGVyc29uYVwiOlwiQ1VTVE9NRVJcIixcImNsaWVudFwiOm51bGwsXCJicm93c2VyU2Vzc2lvblwiOm51bGx9IiwiaWF0IjoxNzczNTg0MTMwLCJleHAiOjE3NzM3NTY5MzB9.N_H4iEWOD3vhixRb_HJe-UTRx_8aKdYEhiyHwVpWqi0
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:			<none>
+API: Get recent feedback log for userId: 4862 | Time: 260ms | Status: 200
+]]></system-out>
+  </testcase>
+  <testcase name="testSubmitFeedback(int, int, List, String, String, String, String)[1]" classname="com.sportstech.api.tests.AiCoachFeedbackTest" time="0.223">
+    <system-out><![CDATA[Request method:	POST
+Request URI:	https://api-staging.sportstech.app/chat-mgmt-svc/api/ai-coach/feedback
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=Dx6hs8uhnaxXDz8V5j2h7DxsgkD9EFt6Zj4ZUA2ymn3rXyg6kJbYw7drvjV2
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjo0ODYyLFwidXNlck5hbWVcIjpcIlwiLFwiZW1haWxcIjpcImlvQGdtYWlsLmNvbVwiLFwiand0VG9rZW5cIjpudWxsLFwibGFuZ3VhZ2VcIjpcImVuXCIsXCJtb25nb0lkXCI6bnVsbCxcImJ1aWxkUGVybWlzc2lvblwiOm51bGwsXCJjb3VudHJ5XCI6bnVsbCxcImNvdW50cnlDb2RlXCI6XCJJTlwiLFwiYXV0aGVudGljYXRlZFwiOmZhbHNlLFwicmVmcmVzaGVkVG9rZW5cIjpudWxsLFwidXNlckFjdGl2aXR5RGF0YVwiOntcInVzZXJBY3Rpdml0eUlkXCI6bnVsbCxcInVybFwiOlwiUE9TVCBodHRwOi8vYXBpLXN0YWdpbmcuc3BvcnRzdGVjaC5hcHA6NDQzL2FwaS9hdXRoL3ZhbGlkYXRlLWFwaS1rZXlcIixcImNsaWVudFwiOlwiU1RMSU9TXCIsXCJhcHBWZXJzaW9uXCI6bnVsbCxcImlwQWRkcmVzc1wiOlwiNDkuMjA3LjIzNi4zMVwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6NDI1NSxcImlzQWRtaW5Vc2VyXCI6bnVsbCxcInNlc3Npb25JZFwiOm51bGwsXCJjb250ZXh0SWRcIjpcIjUxZmExYjYwLTQxMTUtNGNhYy04YjhiLWRiNWYxMDJiMzg1MVwiLFwiZG9iXCI6bnVsbCxcInVuaXF1ZVVzZXJuYW1lXCI6bnVsbCxcInRpbWVab25lXCI6bnVsbCxcInJvbGVzXCI6bnVsbCxcInNpZ25VcFR5cGVcIjpcIkVNQUlMXCIsXCJsb2dpbklkZW50aWZpZXJcIjpcImlvQGdtYWlsLmNvbVwiLFwicGVyc29uYVwiOlwiQ1VTVE9NRVJcIixcImNsaWVudFwiOm51bGwsXCJicm93c2VyU2Vzc2lvblwiOm51bGx9IiwiaWF0IjoxNzczNTg0MTMwLCJleHAiOjE3NzM3NTY5MzB9.N_H4iEWOD3vhixRb_HJe-UTRx_8aKdYEhiyHwVpWqi0
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "userId": 4862,
+    "sessionId": 10,
+    "messageIds": [
+        28,
+        30
+    ],
+    "reaction": "THUMBS_DOWN",
+    "correctedResponse": "I am Iron man of sportstech",
+    "category": "TONE",
+    "comments": "it is corrected now"
+}
+API: Submit Feedback for userId: 4862 | Time: 204ms | Status: 200
+]]></system-out>
+  </testcase>
+  <testcase name="testGetOneUserChatHistory(int, int, List, String, String, String, String)[1]" classname="com.sportstech.api.tests.AiCoachFeedbackTest" time="0.174">
+    <system-out><![CDATA[Request method:	GET
+Request URI:	https://api-staging.sportstech.app/chat-mgmt-svc/api/ai-coach/feedback/chat-history/4862?page=0&size=10&sort=id%2Cdesc
+Proxy:			<none>
+Request params:	<none>
+Query params:	page=0
+				size=10
+				sort=id,desc
+Form params:	<none>
+Path params:	userId=4862
+Headers:		x-api-key=Dx6hs8uhnaxXDz8V5j2h7DxsgkD9EFt6Zj4ZUA2ymn3rXyg6kJbYw7drvjV2
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjo0ODYyLFwidXNlck5hbWVcIjpcIlwiLFwiZW1haWxcIjpcImlvQGdtYWlsLmNvbVwiLFwiand0VG9rZW5cIjpudWxsLFwibGFuZ3VhZ2VcIjpcImVuXCIsXCJtb25nb0lkXCI6bnVsbCxcImJ1aWxkUGVybWlzc2lvblwiOm51bGwsXCJjb3VudHJ5XCI6bnVsbCxcImNvdW50cnlDb2RlXCI6XCJJTlwiLFwiYXV0aGVudGljYXRlZFwiOmZhbHNlLFwicmVmcmVzaGVkVG9rZW5cIjpudWxsLFwidXNlckFjdGl2aXR5RGF0YVwiOntcInVzZXJBY3Rpdml0eUlkXCI6bnVsbCxcInVybFwiOlwiUE9TVCBodHRwOi8vYXBpLXN0YWdpbmcuc3BvcnRzdGVjaC5hcHA6NDQzL2FwaS9hdXRoL3ZhbGlkYXRlLWFwaS1rZXlcIixcImNsaWVudFwiOlwiU1RMSU9TXCIsXCJhcHBWZXJzaW9uXCI6bnVsbCxcImlwQWRkcmVzc1wiOlwiNDkuMjA3LjIzNi4zMVwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6NDI1NSxcImlzQWRtaW5Vc2VyXCI6bnVsbCxcInNlc3Npb25JZFwiOm51bGwsXCJjb250ZXh0SWRcIjpcIjUxZmExYjYwLTQxMTUtNGNhYy04YjhiLWRiNWYxMDJiMzg1MVwiLFwiZG9iXCI6bnVsbCxcInVuaXF1ZVVzZXJuYW1lXCI6bnVsbCxcInRpbWVab25lXCI6bnVsbCxcInJvbGVzXCI6bnVsbCxcInNpZ25VcFR5cGVcIjpcIkVNQUlMXCIsXCJsb2dpbklkZW50aWZpZXJcIjpcImlvQGdtYWlsLmNvbVwiLFwicGVyc29uYVwiOlwiQ1VTVE9NRVJcIixcImNsaWVudFwiOm51bGwsXCJicm93c2VyU2Vzc2lvblwiOm51bGx9IiwiaWF0IjoxNzczNTg0MTMwLCJleHAiOjE3NzM3NTY5MzB9.N_H4iEWOD3vhixRb_HJe-UTRx_8aKdYEhiyHwVpWqi0
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:			<none>
+API: Get one user chat hierarchy for userId: 4862 | Time: 163ms | Status: 200
+]]></system-out>
+  </testcase>
+  <testcase name="testGetAiCoachAnalytics(int, int, List, String, String, String, String)[1]" classname="com.sportstech.api.tests.AiCoachFeedbackTest" time="0.31">
+    <system-out><![CDATA[Request method:	GET
+Request URI:	https://api-staging.sportstech.app/chat-mgmt-svc/api/ai-coach/feedback/analytics/4862
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	userId=4862
+Headers:		x-api-key=Dx6hs8uhnaxXDz8V5j2h7DxsgkD9EFt6Zj4ZUA2ymn3rXyg6kJbYw7drvjV2
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjo0ODYyLFwidXNlck5hbWVcIjpcIlwiLFwiZW1haWxcIjpcImlvQGdtYWlsLmNvbVwiLFwiand0VG9rZW5cIjpudWxsLFwibGFuZ3VhZ2VcIjpcImVuXCIsXCJtb25nb0lkXCI6bnVsbCxcImJ1aWxkUGVybWlzc2lvblwiOm51bGwsXCJjb3VudHJ5XCI6bnVsbCxcImNvdW50cnlDb2RlXCI6XCJJTlwiLFwiYXV0aGVudGljYXRlZFwiOmZhbHNlLFwicmVmcmVzaGVkVG9rZW5cIjpudWxsLFwidXNlckFjdGl2aXR5RGF0YVwiOntcInVzZXJBY3Rpdml0eUlkXCI6bnVsbCxcInVybFwiOlwiUE9TVCBodHRwOi8vYXBpLXN0YWdpbmcuc3BvcnRzdGVjaC5hcHA6NDQzL2FwaS9hdXRoL3ZhbGlkYXRlLWFwaS1rZXlcIixcImNsaWVudFwiOlwiU1RMSU9TXCIsXCJhcHBWZXJzaW9uXCI6bnVsbCxcImlwQWRkcmVzc1wiOlwiNDkuMjA3LjIzNi4zMVwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6NDI1NSxcImlzQWRtaW5Vc2VyXCI6bnVsbCxcInNlc3Npb25JZFwiOm51bGwsXCJjb250ZXh0SWRcIjpcIjUxZmExYjYwLTQxMTUtNGNhYy04YjhiLWRiNWYxMDJiMzg1MVwiLFwiZG9iXCI6bnVsbCxcInVuaXF1ZVVzZXJuYW1lXCI6bnVsbCxcInRpbWVab25lXCI6bnVsbCxcInJvbGVzXCI6bnVsbCxcInNpZ25VcFR5cGVcIjpcIkVNQUlMXCIsXCJsb2dpbklkZW50aWZpZXJcIjpcImlvQGdtYWlsLmNvbVwiLFwicGVyc29uYVwiOlwiQ1VTVE9NRVJcIixcImNsaWVudFwiOm51bGwsXCJicm93c2VyU2Vzc2lvblwiOm51bGx9IiwiaWF0IjoxNzczNTg0MTMwLCJleHAiOjE3NzM3NTY5MzB9.N_H4iEWOD3vhixRb_HJe-UTRx_8aKdYEhiyHwVpWqi0
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:			<none>
+API: Get AI coach analytics for userId: 4862 | Time: 296ms | Status: 200
+]]></system-out>
+  </testcase>
+  <testcase name="testGetAllAiCoachUsersList" classname="com.sportstech.api.tests.AiCoachFeedbackTest" time="0.546">
+    <system-out><![CDATA[Request method:	GET
+Request URI:	https://api-staging.sportstech.app/chat-mgmt-svc/api/ai-coach/feedback/?page=0&size=10&sort=createdDate%2Cdesc
+Proxy:			<none>
+Request params:	<none>
+Query params:	page=0
+				size=10
+				sort=createdDate,desc
+Form params:	<none>
+Path params:	<none>
+Headers:		x-api-key=Dx6hs8uhnaxXDz8V5j2h7DxsgkD9EFt6Zj4ZUA2ymn3rXyg6kJbYw7drvjV2
+				x-stl-client=STLIOS
+				Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjo0ODYyLFwidXNlck5hbWVcIjpcIlwiLFwiZW1haWxcIjpcImlvQGdtYWlsLmNvbVwiLFwiand0VG9rZW5cIjpudWxsLFwibGFuZ3VhZ2VcIjpcImVuXCIsXCJtb25nb0lkXCI6bnVsbCxcImJ1aWxkUGVybWlzc2lvblwiOm51bGwsXCJjb3VudHJ5XCI6bnVsbCxcImNvdW50cnlDb2RlXCI6XCJJTlwiLFwiYXV0aGVudGljYXRlZFwiOmZhbHNlLFwicmVmcmVzaGVkVG9rZW5cIjpudWxsLFwidXNlckFjdGl2aXR5RGF0YVwiOntcInVzZXJBY3Rpdml0eUlkXCI6bnVsbCxcInVybFwiOlwiUE9TVCBodHRwOi8vYXBpLXN0YWdpbmcuc3BvcnRzdGVjaC5hcHA6NDQzL2FwaS9hdXRoL3ZhbGlkYXRlLWFwaS1rZXlcIixcImNsaWVudFwiOlwiU1RMSU9TXCIsXCJhcHBWZXJzaW9uXCI6bnVsbCxcImlwQWRkcmVzc1wiOlwiNDkuMjA3LjIzNi4zMVwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6NDI1NSxcImlzQWRtaW5Vc2VyXCI6bnVsbCxcInNlc3Npb25JZFwiOm51bGwsXCJjb250ZXh0SWRcIjpcIjUxZmExYjYwLTQxMTUtNGNhYy04YjhiLWRiNWYxMDJiMzg1MVwiLFwiZG9iXCI6bnVsbCxcInVuaXF1ZVVzZXJuYW1lXCI6bnVsbCxcInRpbWVab25lXCI6bnVsbCxcInJvbGVzXCI6bnVsbCxcInNpZ25VcFR5cGVcIjpcIkVNQUlMXCIsXCJsb2dpbklkZW50aWZpZXJcIjpcImlvQGdtYWlsLmNvbVwiLFwicGVyc29uYVwiOlwiQ1VTVE9NRVJcIixcImNsaWVudFwiOm51bGwsXCJicm93c2VyU2Vzc2lvblwiOm51bGx9IiwiaWF0IjoxNzczNTg0MTMwLCJleHAiOjE3NzM3NTY5MzB9.N_H4iEWOD3vhixRb_HJe-UTRx_8aKdYEhiyHwVpWqi0
+				Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:			<none>
+API: Get all AI coach users list | Time: 530ms | Status: 200
+]]></system-out>
+  </testcase>
+</testsuite>

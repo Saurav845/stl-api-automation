@@ -1,0 +1,3 @@
+Endpoint : POST https://api-staging.sportstech.app/workout-beacon-svc/api/smove/v1/workout/data/27125bc6-c927-4d85-8e63-cae2a44fa430
+Status   : 200
+Duration : 245 ms
