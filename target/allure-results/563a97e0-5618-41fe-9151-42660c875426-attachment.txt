@@ -1,0 +1,3 @@
+Endpoint: POST https://api-staging.sportstech.app/auth-svc/api/mobile/account/login/customer
+Network Latency: 2143 ms
+Total Response Time: 2143 ms

@@ -1,0 +1,211 @@
+<div>POST to https://api-staging.sportstech.app/workout-mgmt-svc/api/workout</div>
+
+<h4>Body</h4>
+<div>
+    <pre class="preformated-text">
+{
+    &quot;duration&quot;: 1800,
+    &quot;guided&quot;: true,
+    &quot;supportedLanguages&quot;: [
+        &quot;en&quot;
+    ],
+    &quot;videoUrl&quot;: &quot;https://d1m4wo00y9ipwm.cloudfront.net/workout/video/d65c5051-fd8a-45b7-9239-4d6e88ed5f0e_Problem monitor.mp4&quot;,
+    &quot;equipmentType&quot;: &quot;DEVICE&quot;,
+    &quot;difficulty&quot;: &quot;BEGINNER&quot;,
+    &quot;type&quot;: &quot;NORMAL&quot;,
+    &quot;applicableClients&quot;: [
+        &quot;STLIOS&quot;,
+        &quot;STLANDROID&quot;
+    ],
+    &quot;stagesList&quot;: [
+        {
+            &quot;nameTranslations&quot;: [
+                {
+                    &quot;language&quot;: &quot;en&quot;,
+                    &quot;text&quot;: &quot;Training&quot;
+                },
+                {
+                    &quot;language&quot;: &quot;de&quot;,
+                    &quot;text&quot;: &quot;Training&quot;
+                }
+            ],
+            &quot;duration&quot;: 1800
+        }
+    ],
+    &quot;imageList&quot;: [
+        {
+            &quot;file&quot;: {
+                &quot;name&quot;: &quot;dark mode&quot;,
+                &quot;description&quot;: &quot;&quot;,
+                &quot;url&quot;: &quot;https://d1m4wo00y9ipwm.cloudfront.net/workout/image/5d4101ae-c8b8-4afe-912a-7b256e91a2aa_f4fa9580-5b6e-44f1-a7c4-011db9765c59_251216_Sportstech_Journey_Jens_Fischer_RUN.png&quot;,
+                &quot;secured&quot;: false
+            },
+            &quot;type&quot;: &quot;WORKOUT_IMAGE&quot;
+        }
+    ],
+    &quot;contentAccessTypes&quot;: [
+        &quot;STLPLUS&quot;
+    ],
+    &quot;contentAccessLevel&quot;: 1,
+    &quot;trainers&quot;: [
+        {
+            &quot;id&quot;: &quot;31&quot;
+        }
+    ],
+    &quot;descTranslations&quot;: [
+        {
+            &quot;language&quot;: &quot;en&quot;,
+            &quot;text&quot;: &quot;english&quot;
+        },
+        {
+            &quot;language&quot;: &quot;de&quot;,
+            &quot;text&quot;: &quot;german&quot;
+        }
+    ],
+    &quot;titleTranslations&quot;: [
+        {
+            &quot;language&quot;: &quot;en&quot;,
+            &quot;text&quot;: &quot;Hill View&quot;
+        },
+        {
+            &quot;language&quot;: &quot;de&quot;,
+            &quot;text&quot;: &quot;Aussicht auf die Hügel&quot;
+        }
+    ],
+    &quot;workoutActivityType&quot;: [
+        {
+            &quot;id&quot;: 1
+        },
+        {
+            &quot;id&quot;: 2
+        },
+        {
+            &quot;id&quot;: 3
+        }
+    ],
+    &quot;equipmentSubcategory&quot;: [
+        {
+            &quot;id&quot;: 55
+        },
+        {
+            &quot;id&quot;: 56
+        },
+        {
+            &quot;id&quot;: 57
+        },
+        {
+            &quot;id&quot;: 58
+        }
+    ]
+}    </pre>
+</div>
+
+<h4>Headers</h4>
+<div>
+        <div>Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjozMjI0LFwidXNlck5hbWVcIjpcInNhdXJhdlwiLFwiZW1haWxcIjpcImoyYnliZHRya3lAcHJpdmF0ZXJlbGF5LmFwcGxlaWQuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHA6Ly9hcGktc3RhZ2luZy5zcG9ydHN0ZWNoLmFwcDo0NDMvYXBpL2F1dGgvdmFsaWRhdGUtYXBpLWtleVwiLFwiY2xpZW50XCI6XCJTVExJT1NcIixcImFwcFZlcnNpb25cIjpudWxsLFwiaXBBZGRyZXNzXCI6XCI0OS4yMDcuMjE0LjEyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6Mjc4MyxcImlzQWRtaW5Vc2VyXCI6bnVsbCxcInNlc3Npb25JZFwiOm51bGwsXCJjb250ZXh0SWRcIjpcIjZiNWM1OTA5LWFiMzMtNGRkZi1iMmQ1LWI3ODc1MTEzYThiZlwiLFwiZG9iXCI6bnVsbCxcInVuaXF1ZVVzZXJuYW1lXCI6bnVsbCxcInRpbWVab25lXCI6bnVsbCxcInJvbGVzXCI6bnVsbCxcInNpZ25VcFR5cGVcIjpcIkVNQUlMXCIsXCJsb2dpbklkZW50aWZpZXJcIjpcImhvbGRlckBnbWFpbC5jb21cIixcInBlcnNvbmFcIjpcIkNVU1RPTUVSXCIsXCJjbGllbnRcIjpudWxsLFwiYnJvd3NlclNlc3Npb25cIjpudWxsfSIsImlhdCI6MTc3Mzg0NTU5OCwiZXhwIjoxNzc0MDE4Mzk4fQ.3pjHXvUErfZ68InnHlxdIhVExlIbw5o-NlRF8qvUre0</div>
+        <div>x-stl-client: SGYMPRO</div>
+        <div>Accept: */*</div>
+        <div>x-api-key: Dx6hs8uhnaxXDz8V5j2h7DxsgkD9EFt6Zj4ZUA2ymn3rXyg6kJbYw7drvjV2</div>
+        <div>Content-Type: application/json</div>
+</div>
+
+
+
+<h4>Curl</h4>
+<div>
+curl -v -X POST &#39;https://api-staging.sportstech.app/workout-mgmt-svc/api/workout&#39; -H &#39;Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJ1c2VySWRcIjozMjI0LFwidXNlck5hbWVcIjpcInNhdXJhdlwiLFwiZW1haWxcIjpcImoyYnliZHRya3lAcHJpdmF0ZXJlbGF5LmFwcGxlaWQuY29tXCIsXCJqd3RUb2tlblwiOm51bGwsXCJsYW5ndWFnZVwiOlwiZW5cIixcIm1vbmdvSWRcIjpudWxsLFwiYnVpbGRQZXJtaXNzaW9uXCI6bnVsbCxcImNvdW50cnlcIjpudWxsLFwiY291bnRyeUNvZGVcIjpcIklOXCIsXCJhdXRoZW50aWNhdGVkXCI6ZmFsc2UsXCJyZWZyZXNoZWRUb2tlblwiOm51bGwsXCJ1c2VyQWN0aXZpdHlEYXRhXCI6e1widXNlckFjdGl2aXR5SWRcIjpudWxsLFwidXJsXCI6XCJQT1NUIGh0dHA6Ly9hcGktc3RhZ2luZy5zcG9ydHN0ZWNoLmFwcDo0NDMvYXBpL2F1dGgvdmFsaWRhdGUtYXBpLWtleVwiLFwiY2xpZW50XCI6XCJTVExJT1NcIixcImFwcFZlcnNpb25cIjpudWxsLFwiaXBBZGRyZXNzXCI6XCI0OS4yMDcuMjE0LjEyMFwiLFwib3BlcmF0aW5nU3lzdGVtXCI6bnVsbCxcIm9wZXJhdGluZ1N5c3RlbVZlcnNpb25cIjpudWxsLFwiZGV2aWNlTW9kZWxcIjpudWxsLFwiZmlyZWJhc2VUb2tlblwiOm51bGx9LFwiYWNjb3VudElkXCI6Mjc4MyxcImlzQWRtaW5Vc2VyXCI6bnVsbCxcInNlc3Npb25JZFwiOm51bGwsXCJjb250ZXh0SWRcIjpcIjZiNWM1OTA5LWFiMzMtNGRkZi1iMmQ1LWI3ODc1MTEzYThiZlwiLFwiZG9iXCI6bnVsbCxcInVuaXF1ZVVzZXJuYW1lXCI6bnVsbCxcInRpbWVab25lXCI6bnVsbCxcInJvbGVzXCI6bnVsbCxcInNpZ25VcFR5cGVcIjpcIkVNQUlMXCIsXCJsb2dpbklkZW50aWZpZXJcIjpcImhvbGRlckBnbWFpbC5jb21cIixcInBlcnNvbmFcIjpcIkNVU1RPTUVSXCIsXCJjbGllbnRcIjpudWxsLFwiYnJvd3NlclNlc3Npb25cIjpudWxsfSIsImlhdCI6MTc3Mzg0NTU5OCwiZXhwIjoxNzc0MDE4Mzk4fQ.3pjHXvUErfZ68InnHlxdIhVExlIbw5o-NlRF8qvUre0&#39; -H &#39;x-stl-client: SGYMPRO&#39; -H &#39;Accept: */*&#39; -H &#39;x-api-key: Dx6hs8uhnaxXDz8V5j2h7DxsgkD9EFt6Zj4ZUA2ymn3rXyg6kJbYw7drvjV2&#39; -H &#39;Content-Type: application/json&#39; -d &#39;{
+    &quot;duration&quot;: 1800,
+    &quot;guided&quot;: true,
+    &quot;supportedLanguages&quot;: [
+        &quot;en&quot;
+    ],
+    &quot;videoUrl&quot;: &quot;https://d1m4wo00y9ipwm.cloudfront.net/workout/video/d65c5051-fd8a-45b7-9239-4d6e88ed5f0e_Problem monitor.mp4&quot;,
+    &quot;equipmentType&quot;: &quot;DEVICE&quot;,
+    &quot;difficulty&quot;: &quot;BEGINNER&quot;,
+    &quot;type&quot;: &quot;NORMAL&quot;,
+    &quot;applicableClients&quot;: [
+        &quot;STLIOS&quot;,
+        &quot;STLANDROID&quot;
+    ],
+    &quot;stagesList&quot;: [
+        {
+            &quot;nameTranslations&quot;: [
+                {
+                    &quot;language&quot;: &quot;en&quot;,
+                    &quot;text&quot;: &quot;Training&quot;
+                },
+                {
+                    &quot;language&quot;: &quot;de&quot;,
+                    &quot;text&quot;: &quot;Training&quot;
+                }
+            ],
+            &quot;duration&quot;: 1800
+        }
+    ],
+    &quot;imageList&quot;: [
+        {
+            &quot;file&quot;: {
+                &quot;name&quot;: &quot;dark mode&quot;,
+                &quot;description&quot;: &quot;&quot;,
+                &quot;url&quot;: &quot;https://d1m4wo00y9ipwm.cloudfront.net/workout/image/5d4101ae-c8b8-4afe-912a-7b256e91a2aa_f4fa9580-5b6e-44f1-a7c4-011db9765c59_251216_Sportstech_Journey_Jens_Fischer_RUN.png&quot;,
+                &quot;secured&quot;: false
+            },
+            &quot;type&quot;: &quot;WORKOUT_IMAGE&quot;
+        }
+    ],
+    &quot;contentAccessTypes&quot;: [
+        &quot;STLPLUS&quot;
+    ],
+    &quot;contentAccessLevel&quot;: 1,
+    &quot;trainers&quot;: [
+        {
+            &quot;id&quot;: &quot;31&quot;
+        }
+    ],
+    &quot;descTranslations&quot;: [
+        {
+            &quot;language&quot;: &quot;en&quot;,
+            &quot;text&quot;: &quot;english&quot;
+        },
+        {
+            &quot;language&quot;: &quot;de&quot;,
+            &quot;text&quot;: &quot;german&quot;
+        }
+    ],
+    &quot;titleTranslations&quot;: [
+        {
+            &quot;language&quot;: &quot;en&quot;,
+            &quot;text&quot;: &quot;Hill View&quot;
+        },
+        {
+            &quot;language&quot;: &quot;de&quot;,
+            &quot;text&quot;: &quot;Aussicht auf die Hügel&quot;
+        }
+    ],
+    &quot;workoutActivityType&quot;: [
+        {
+            &quot;id&quot;: 1
+        },
+        {
+            &quot;id&quot;: 2
+        },
+        {
+            &quot;id&quot;: 3
+        }
+    ],
+    &quot;equipmentSubcategory&quot;: [
+        {
+            &quot;id&quot;: 55
+        },
+        {
+            &quot;id&quot;: 56
+        },
+        {
+            &quot;id&quot;: 57
+        },
+        {
+            &quot;id&quot;: 58
+        }
+    ]
+}&#39;
+</div>

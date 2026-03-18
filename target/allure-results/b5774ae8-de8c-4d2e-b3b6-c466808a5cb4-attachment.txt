@@ -1,0 +1,3 @@
+Endpoint : POST https://api-staging.sportstech.app/workout-mgmt-svc/api/workout
+Status   : 200
+Duration : 308 ms
