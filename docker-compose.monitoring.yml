@@ -1,0 +1,46 @@
+version: "3.9"
+
+# Spin up a local Prometheus + Grafana stack to visualise metrics emitted
+# by the test suite.
+#
+#   docker compose -f docker-compose.monitoring.yml up -d
+#   mvn test -Dapp.env=staging          ← runs tests, metrics served at :9091
+#   open http://localhost:3000          ← Grafana (admin/admin)
+#   open http://localhost:9090          ← Prometheus UI
+
+services:
+
+  prometheus:
+    image: prom/prometheus:v2.51.0
+    container_name: stl_prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=7d"
+    extra_hosts:
+      # Allow Prometheus running in Docker to scrape the host machine's :9091
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:10.4.0
+    container_name: stl_grafana
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/api-automation-dashboard.json
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/api-automation-dashboard.json:/var/lib/grafana/dashboards/api-automation-dashboard.json:ro
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+volumes:
+  grafana_data:

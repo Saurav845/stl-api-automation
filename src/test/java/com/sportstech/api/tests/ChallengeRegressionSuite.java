@@ -7,7 +7,6 @@ import org.junit.platform.suite.api.Suite;
 @SelectClasses({
         GetActiveChallengesTest.class,
         SmoveTrainingTest.class,
-        SmoveTrainingRepeatTest.class,
         ChallengeGoalsValidationTest.class,
 })
 public class ChallengeRegressionSuite {

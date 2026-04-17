@@ -1,0 +1,48 @@
+name: Hybrid API Automation
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  run-api-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Install Keploy
+        run: curl --silent -O -L https://keploy.io/install.sh && source install.sh
+
+      # 1. Run Keploy API Runner (Generates JUnit XML)
+      - name: Run Keploy Generated Suites
+        run: |
+          chmod +x scripts/run-keploy-gen-tests.sh
+          ./scripts/run-keploy-gen-tests.sh "./keploy/tests/" "https://api-dev.sportstech.app" "target/surefire-reports/keploy-results.xml"
+        continue-on-error: true # Allow Rest Assured to run even if Keploy fails
+
+      # 2. Run Rest Assured Core Tests
+      - name: Run Rest Assured Suites
+        run: mvn clean test -Denv=staging
+
+      # 3. Generate Unified Allure Report
+      - name: Generate Allure Report
+        run: |
+          chmod +x generate_allure3_report.sh
+          ./generate_allure3_report.sh
+
+      - name: Upload Allure Artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: allure-report
+          path: allure-report/

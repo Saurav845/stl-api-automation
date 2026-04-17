@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chmod:*)",
+      "Bash(find /Volumes/Saurav_SSD/stl-api-automation/src -name MetricsServer.java -o -name MetricsLifecycle*.java -o -name TestResultListener*.java -o -name PrometheusServer*.java)",
+      "Bash(xargs cat:*)",
+      "Bash(find /Volumes/Saurav_SSD/stl-api-automation/src -name *.properties)",
+      "Bash(git check-ignore:*)",
+      "Bash(echo \"---results dir exit: $?\")",
+      "Bash(npx --version)",
+      "Bash(allure --version)",
+      "Bash(npx -y allure@3.0.0-beta.18 --help)",
+      "Bash(ls target/allure-results/*.json)",
+      "Bash(npx -y allure@3.0.0-beta.18 generate /Volumes/Saurav_SSD/Code/stl-api-automation/target/allure-results -o /Volumes/Saurav_SSD/Code/stl-api-automation/target/site/allure3-fresh --report-name 'API Automation Report - Last Run')",
+      "Bash(echo \"EXIT CODE: $?\")",
+      "Bash(npx *)",
+      "Bash(bash -x /Volumes/Saurav_SSD/Code/stl-api-automation/generate_allure3_fresh_report.sh)"
+    ]
+  }
+}

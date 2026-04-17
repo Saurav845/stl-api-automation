@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.sportstech.api.tests.SmoveTrainingTest
 -------------------------------------------------------------------------------
-Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 177.6 s -- in com.sportstech.api.tests.SmoveTrainingTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 2, Time elapsed: 1.897 s -- in com.sportstech.api.tests.SmoveTrainingTest
