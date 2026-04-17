@@ -21,43 +21,35 @@ import java.util.Properties;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
-public class KafkaConsumerUtil {
+public class KafkaConsumerUtil implements AutoCloseable {
 
     private final KafkaConsumer<String, String> consumer;
     private final ObjectMapper objectMapper;
 
     public KafkaConsumerUtil() {
         Properties props = new Properties();
-        String bootstrapServers = ConfigLoader.getInstance().getProperty("kafka.bootstrap.servers");
-        if (bootstrapServers == null) {
-            bootstrapServers = "localhost:9092";
-        }
-
-        props.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
+        props.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG,
+                ConfigLoader.getInstance().getProperty("kafka.bootstrap.servers"));
         props.put(ConsumerConfig.GROUP_ID_CONFIG, "test-automation-group-" + System.currentTimeMillis());
         props.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
         props.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
-        // Use earliest to ensure we catch the message if it was published before we
-        // started polling but after test start
-        // Since we use a unique Group ID each time, this acts like a temporary
-        // subscription to all existing data
-        // In a high volume topic this might be bad, but for functional testing it's
-        // usually fine or we filter.
+        // Unique group ID per instance → earliest offset acts as a full-topic snapshot;
+        // suitable for functional tests where message volume is low.
         props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
 
-        // Security/SASL Configs
-        String securityProtocol = ConfigLoader.getInstance().getProperty("kafka.security.protocol");
-        if (securityProtocol != null && !securityProtocol.isEmpty()) {
+        // Optional SASL/SSL — omitted when keys are absent (e.g. local dev without MSK)
+        String securityProtocol = ConfigLoader.getInstance().getProperty("kafka.security.protocol", "");
+        if (!securityProtocol.isEmpty()) {
             props.put(CommonClientConfigs.SECURITY_PROTOCOL_CONFIG, securityProtocol);
         }
 
-        String saslMechanism = ConfigLoader.getInstance().getProperty("kafka.sasl.mechanism");
-        if (saslMechanism != null && !saslMechanism.isEmpty()) {
+        String saslMechanism = ConfigLoader.getInstance().getProperty("kafka.sasl.mechanism", "");
+        if (!saslMechanism.isEmpty()) {
             props.put(SaslConfigs.SASL_MECHANISM, saslMechanism);
         }
 
-        String saslJaasConfig = ConfigLoader.getInstance().getProperty("kafka.sasl.jaas.config");
-        if (saslJaasConfig != null && !saslJaasConfig.isEmpty()) {
+        String saslJaasConfig = ConfigLoader.getInstance().getProperty("kafka.sasl.jaas.config", "");
+        if (!saslJaasConfig.isEmpty()) {
             props.put(SaslConfigs.SASL_JAAS_CONFIG, saslJaasConfig);
         }
 
@@ -83,13 +75,10 @@ public class KafkaConsumerUtil {
                     .atMost(timeoutSeconds, TimeUnit.SECONDS)
                     .pollInterval(500, TimeUnit.MILLISECONDS)
                     .until(() -> {
-                        // Poll with a short timeout to not block strictly
                         ConsumerRecords<String, String> records = consumer.poll(Duration.ofMillis(100));
                         if (records.isEmpty()) {
                             return false;
                         }
-                        // Just return the first one found for now.
-                        // In real usage, we might want to filter by content/ID.
                         for (ConsumerRecord<String, String> record : records) {
                             foundMessage.set(record.value());
                             return true;
@@ -99,6 +88,8 @@ public class KafkaConsumerUtil {
         } catch (Exception e) {
             throw new RuntimeException("No message found in topic " + topic + " within " + timeoutSeconds + " seconds",
                     e);
+        } finally {
+            consumer.close();
         }
 
         return foundMessage.get();
@@ -129,6 +120,8 @@ public class KafkaConsumerUtil {
             }
         } catch (Exception e) {
             throw new RuntimeException("Error polling topics: " + e.getMessage(), e);
+        } finally {
+            consumer.close();
         }
         return messages;
     }
@@ -155,6 +148,7 @@ public class KafkaConsumerUtil {
         }
     }
 
+    @Override
     public void close() {
         if (consumer != null) {
             consumer.close();

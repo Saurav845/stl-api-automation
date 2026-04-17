@@ -27,7 +27,7 @@ public class SmoveTrainingRepeatTest {
     @Story("User can successfully complete a Smove Training Workout")
     @Description("Verifies the flow of fetching a programme, starting a workout, sending data, and finishing.")
     @io.qameta.allure.Severity(io.qameta.allure.SeverityLevel.BLOCKER)
-    @io.qameta.allure.Owner("qa-team")
+    @io.qameta.allure.Owner("Saurav Pattnaik")
     public void testSmoveTrainingFlow() {
         AuthClient authClient = new AuthClient();
         SmoveClient smoveClient = new SmoveClient();
@@ -265,8 +265,10 @@ public class SmoveTrainingRepeatTest {
                     .finish(false)
                     .build();
 
+            String currentActivity = currentSpeed > 6.5 ? "RUNNING" : "WALKING";
+
             SmoveSessionDataRequest sessionReq = SmoveSessionDataRequest.builder()
-                    .activity("WALKING")
+                    .activity(currentActivity)
                     .hrmConnected(false)
                     .moveHistoryData(List.of(data))
                     .build();
@@ -300,7 +302,7 @@ public class SmoveTrainingRepeatTest {
                 .build();
 
         SmoveSessionDataRequest finishReq = SmoveSessionDataRequest.builder()
-                .activity("WALKING")
+                .activity("RUNNING")
                 .hrmConnected(false)
                 .moveHistoryData(List.of(finishData))
                 .build();
@@ -391,13 +393,40 @@ public class SmoveTrainingRepeatTest {
 
         System.out.println("Sent Completion Feedback: " + completionFeedback);
 
+        // 10. Verify Global Workout History (Mobile App Profile simulation)
+        com.sportstech.api.clients.WorkoutClient workoutClient = new com.sportstech.api.clients.WorkoutClient();
+        long nowSeconds = System.currentTimeMillis() / 1000;
+        Response globalHistoryResp = workoutClient.getAllWorkoutHistory(
+                nowSeconds - 3600, nowSeconds + 3600, 0, 25, "id,DESC", token);
+        assertEquals(200, globalHistoryResp.statusCode(), "Global API should return 200 OK");
+
+        // Parse global history to find matching sessionId
+        java.util.List<java.util.LinkedHashMap<String, Object>> contentList = globalHistoryResp.jsonPath().getList("data.history.content");
+        Integer foundHistoryId = null;
+        for (java.util.LinkedHashMap<String, Object> item : contentList) {
+            String itemSessionId = (String) item.get("sessionId");
+            if (sessionId.equals(itemSessionId)) {
+                foundHistoryId = (Integer) item.get("id");
+                break;
+            }
+        }
+        
+        assertNotNull(foundHistoryId, "Workout session " + sessionId + " was NOT found in global history API under the user's profile.");
+        assertEquals(workoutHistoryId, String.valueOf(foundHistoryId), "Global history ID does not match the started history ID.");
+
+        // Fetch detailed history using the extracted ID via WorkoutClient
+        Response historyResponse2 = workoutClient.getWorkoutHistoryById(foundHistoryId, token);
+        assertEquals(200, historyResponse2.statusCode(),
+                "Get Workout History failed — " + historyResponse2.body().asString());
+        assertEquals(sessionId, historyResponse2.jsonPath().getString("data.sessionId"),
+                "Session ID mismatch in history");
     }
 
     @Test
     @Story("User can complete the pre-workout join journey")
     @Description("Verifies the pre-workout journey: getting/accepting disclaimer, fetching programmes, and joining one.")
     @io.qameta.allure.Severity(io.qameta.allure.SeverityLevel.CRITICAL)
-    @io.qameta.allure.Owner("qa-team")
+    @io.qameta.allure.Owner("Saurav Pattnaik")
     public void testSmovePreWorkoutJourney() {
         AuthClient authClient = new AuthClient();
         SmoveClient smoveClient = new SmoveClient();

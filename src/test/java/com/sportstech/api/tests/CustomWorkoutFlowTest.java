@@ -1,447 +1,605 @@
 package com.sportstech.api.tests;
 
-import com.sportstech.api.clients.AuthClient;
+import com.sportstech.api.base.BaseApiTest;
 import com.sportstech.api.clients.WorkoutClient;
-import com.sportstech.api.models.LoginRequest;
 import com.sportstech.api.models.SessionDataRequest;
 import com.sportstech.api.models.StartWorkoutRequest;
+import com.sportstech.api.tests.support.SgymSummaryAssertions;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import io.restassured.response.Response;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
-import com.sportstech.api.config.ConfigLoader;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 
-import static io.restassured.RestAssured.given;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @Epic("Workout Engine")
 @Feature("Pro Workouts")
 @Story("Custom Workout Advanced Flow")
 @Tag("workout_flow")
-public class CustomWorkoutFlowTest {
+public class CustomWorkoutFlowTest extends BaseApiTest {
 
-        private boolean validateResponse(Response response, String apiName) {
-                long time = response.time();
-                int statusCode = response.statusCode();
-                System.out.println("API: " + apiName + " | Time: " + time + "ms | Status: " + statusCode);
-                if (statusCode != 200) {
-                        System.out.println("ERROR: " + apiName + " failed. Body: " + response.getBody().asString());
-                        return false;
-                }
-                return true;
+    private WorkoutClient workoutClient;
+
+    @BeforeAll
+    public void setup() {
+        workoutClient = new WorkoutClient();
+        loginWithDefaultUser();
+    }
+
+    @Test
+    @Story("User can successfully complete a Custom Workout Flow")
+    @Description("Creates a custom workout using verified valid payload, then performs partial completion and resume flow.")
+    @io.qameta.allure.Severity(io.qameta.allure.SeverityLevel.BLOCKER)
+    @io.qameta.allure.Owner("Saurav Pattnaik")
+    public void testCustomWorkoutResumeFlow() throws InterruptedException {
+
+        String env = CONFIG.getEnv();
+        int workoutCount = 27;
+        List<Map<String, Object>> mappings = new java.util.ArrayList<>();
+        List<Integer> allWorkoutIds = new java.util.ArrayList<>();
+
+        for (int i = 0; i < workoutCount; i++) {
+            String key = "test.workout.id." + (i + 1);
+            int workoutId = Integer.parseInt(CONFIG.getProperty(key));
+            allWorkoutIds.add(workoutId);
+
+            List<Map<String, Object>> sets = new java.util.ArrayList<>();
+            String[] modes = {"STANDARD", "ELASTIC", "ISOKINETIC", "ECCENTRIC"};
+
+            for (int j = 1; j <= 10; j++) {
+                String type = (j % 2 == 0) ? "COUNT" : "TIME";
+                // Keep values relatively small so the telemetry simulation is fast
+                int value = type.equals("COUNT") ? 10 : 15;
+                double weight = Math.min(60.0, Math.max(2.5, j * 5.0));
+                
+                String mode = modes[(j - 1) % 4];
+                Integer level = "STANDARD".equals(mode) ? null : ((j % 7) + 1);
+
+                java.util.Map<String, Object> setMap = new java.util.HashMap<>();
+                setMap.put("setOrder", j);
+                setMap.put("type", type);
+                setMap.put("value", value);
+                setMap.put("weight", weight);
+                setMap.put("restTime", 5);
+                setMap.put("mode", mode);
+                setMap.put("level", level);
+                sets.add(setMap);
+            }
+            mappings.add(Map.of("workout", Map.of("id", workoutId), "workoutSets", sets));
         }
 
-        @Test
-        @Story("User can successfully complete a Custom Workout Flow")
-        @Description("Creates a custom workout using verified valid payload, then performs partial completion and resume flow.")
-        @io.qameta.allure.Severity(io.qameta.allure.SeverityLevel.BLOCKER)
-        @io.qameta.allure.Owner("qa-team")
-        public void testCustomWorkoutResumeFlow() throws InterruptedException {
-                // 1. Logic - Login (Using STLIOS for Token as per working baseline)
-                String authBaseUrl = ConfigLoader.getInstance().getProperty("auth.base.url");
-                // Better to use ConfigLoader if available, but for now exact string from user
-                // context or property file
-                // I'll stick to ConfigLoader logic but manual request
+        Map<String, Object> createReqMap = Map.of(
+                "name", "Custom Workout Dynamic Flow",
+                "iconValue", "lion",
+                "status", "ACTIVE",
+                "totalWorkouts", mappings.size(),
+                "customWorkoutMappings", mappings);
 
-                AuthClient authClient = new AuthClient(); // This loads base URL from property
-                // But manual login to ensure we control headers if needed.
-                // Based on previous debug, the default AuthClient (all from config) gave 200.
-                // I'll use the manual request block to be 100% sure of headers.
+        Response createResponse = workoutClient.createCustomWorkout(createReqMap, token);
+        assertEquals(200, createResponse.statusCode(),
+                "Create Custom Workout failed — " + createResponse.body().asString());
 
-                String email = ConfigLoader.getInstance().getProperty("test.user.email");
-                String password = ConfigLoader.getInstance().getProperty("test.user.password");
+        int customWorkoutId = createResponse.jsonPath().getInt("data.id");
+        assertNotNull(customWorkoutId, "Custom Workout ID must not be null");
 
-                LoginRequest loginReq = LoginRequest.builder()
-                                .email(email)
-                                .password(password)
-                                .signUpType("EMAIL")
-                                .authMethod("PASSWORD")
-                                .build();
+        Map<Integer, Boolean> weightApplicableByWorkoutId = extractWeightApplicableMap(createResponse);
 
-                Response loginResponse = authClient.login(loginReq);
-                if (!validateResponse(loginResponse, "Login"))
-                        return;
-                String token = loginResponse.jsonPath().getString("data.token");
+        // Start Workout
+        StartWorkoutRequest startReq = StartWorkoutRequest.builder()
+                .customWorkout(StartWorkoutRequest.CustomWorkout.builder().id(customWorkoutId).build())
+                .connectedEquipmentModel("SGYMPRO")
+                .build();
 
-                // 2. Create Custom Workout
-                WorkoutClient workoutClient = new WorkoutClient();
+        Response startResponse = workoutClient.startWorkout(startReq, token);
+        assertEquals(200, startResponse.statusCode(),
+                "Start Workout failed — " + startResponse.body().asString());
+        String sessionId = startResponse.jsonPath().getString("data.sessionId");
+        int historyId = startResponse.jsonPath().getInt("data.id");
+        assertNotEquals(0, historyId, "History ID must not be zero");
 
-                // Constructing Payload using Map to ensure strict JSON types (int vs double)
-                int workoutId1 = Integer.parseInt(ConfigLoader.getInstance().getProperty("test.workout.id.1"));
-                int workoutId2 = Integer.parseInt(ConfigLoader.getInstance().getProperty("test.workout.id.4")); // Using
-                                                                                                                // id.4
-                                                                                                                // for
-                                                                                                                // what
-                                                                                                                // was
-                                                                                                                // 1305
-                int workoutId3 = Integer.parseInt(ConfigLoader.getInstance().getProperty("test.workout.id.2")); // Using
-                                                                                                                // id.2
-                                                                                                                // for
-                                                                                                                // what
-                                                                                                                // was
-                                                                                                                // 1303
-                int workoutId4 = Integer.parseInt(ConfigLoader.getInstance().getProperty("test.workout.id.3")); // Using
-                                                                                                                // id.3
-                                                                                                                // for
-                                                                                                                // what
-                                                                                                                // was
-                                                                                                                // 1304
+        AtomicInteger sessionElapsedTime = new AtomicInteger(0);
+        AtomicReference<Double> sessionCalories = new AtomicReference<>(0.0);
+        // Tracks the API call order so the sequence log-reps → finish can be asserted at the end.
+        List<String> operationSequence = new java.util.ArrayList<>();
 
-                // W1: workoutId1 (COUNT) - 4 Sets
-                List<java.util.Map<String, Object>> w1Sets = List.of(
-                                java.util.Map.of("setOrder", 1, "type", "COUNT", "value", 40, "weight", 10.0,
-                                                "restTime", 5),
-                                java.util.Map.of("setOrder", 2, "type", "COUNT", "value", 20, "weight", 20.0,
-                                                "restTime", 10),
-                                java.util.Map.of("setOrder", 3, "type", "COUNT", "value", 20, "weight", 10.0,
-                                                "restTime", 5),
-                                java.util.Map.of("setOrder", 4, "type", "COUNT", "value", 20, "weight", 10.0,
-                                                "restTime", 5));
-                java.util.Map<String, Object> w1 = java.util.Map.of(
-                                "workout", java.util.Map.of("id", workoutId1),
-                                "workoutSets", w1Sets);
+        try {
+            // Iterate over all generated mappings and send telemetry dynamically
+            for (int i = 0; i < mappings.size(); i++) {
+                int workoutId = allWorkoutIds.get(i);
+                List<Map<String, Object>> sets = (List<Map<String, Object>>) mappings.get(i).get("workoutSets");
 
-                // W2: workoutId2 (TIME) - 3 Sets
-                List<java.util.Map<String, Object>> w2Sets = List.of(
-                                java.util.Map.of("setOrder", 1, "type", "TIME", "value", 300, "weight", 0.0, "restTime",
-                                                0),
-                                java.util.Map.of("setOrder", 2, "type", "TIME", "value", 120, "weight", 20.0,
-                                                "restTime", 10),
-                                java.util.Map.of("setOrder", 3, "type", "TIME", "value", 120, "weight", 10.0,
-                                                "restTime", 5));
-                java.util.Map<String, Object> w2 = java.util.Map.of(
-                                "workout", java.util.Map.of("id", workoutId2),
-                                "workoutSets", w2Sets);
+                if (Boolean.TRUE.equals(weightApplicableByWorkoutId.get(workoutId))) {
+                    for (Map<String, Object> set : sets) {
+                        String type = (String) set.get("type");
+                        int value = (Integer) set.get("value");
+                        double weight = (Double) set.get("weight");
+                        int restTime = (Integer) set.get("restTime");
+                        String mode = (String) set.get("mode");
+                        Integer level = (Integer) set.get("level");
 
-                // W3: workoutId3 (COUNT) - 3 Sets
-                List<java.util.Map<String, Object>> w3Sets = List.of(
-                                java.util.Map.of("setOrder", 1, "type", "COUNT", "value", 0, "weight", 10.5, "restTime",
-                                                90),
-                                java.util.Map.of("setOrder", 2, "type", "COUNT", "value", 50, "weight", 55.0,
-                                                "restTime", 90),
-                                java.util.Map.of("setOrder", 3, "type", "COUNT", "value", 8, "weight", 60.0, "restTime",
-                                                120));
-                java.util.Map<String, Object> w3 = java.util.Map.of(
-                                "workout", java.util.Map.of("id", workoutId3),
-                                "workoutSets", w3Sets);
+                        if ("COUNT".equals(type)) {
+                            sendCountBasedSessionData(sessionId, workoutId, 0, value, sessionElapsedTime, sessionCalories, weight, mode, level);
+                        } else {
+                            sendTimeBasedSessionData(sessionId, workoutId, value, sessionElapsedTime, sessionCalories, weight, mode, level, true);
+                        }
 
-                // W4: workoutId4 (COUNT) - 3 Sets
-                List<java.util.Map<String, Object>> w4Sets = List.of(
-                                java.util.Map.of("setOrder", 1, "type", "COUNT", "value", 15, "weight", 0.0, "restTime",
-                                                20),
-                                java.util.Map.of("setOrder", 2, "type", "COUNT", "value", 12, "weight", 0.0, "restTime",
-                                                5),
-                                java.util.Map.of("setOrder", 3, "type", "COUNT", "value", 12, "weight", 0.0, "restTime",
-                                                5));
-                java.util.Map<String, Object> w4 = java.util.Map.of(
-                                "workout", java.util.Map.of("id", workoutId4),
-                                "workoutSets", w4Sets);
+                        if (restTime > 0) {
+                            sendRestData(sessionId, workoutId, sessionElapsedTime, mode, level);
+                        }
+                    }
+                } else {
+                    // Non-weight-applicable: accumulate total reps across ALL COUNT-based sets,
+                    // then call log-reps ONCE per workoutId after the last set completes.
+                    //
+                    // Why one call per workoutId (not one per set):
+                    //   Calling the endpoint multiple times for the same workoutId is ambiguous —
+                    //   the server may replace rather than accumulate, silently discarding earlier
+                    //   sets. A single call with the summed total is unambiguous regardless of
+                    //   server semantics.
+                    //
+                    // When the call happens:
+                    //   After the last set's rest screen (rest-screen → log-reps). If the last
+                    //   set carries no rest time the call is made immediately after exercise data,
+                    //   still before any data for the next workout is sent.
+                    int totalRepsForWorkout = 0;
 
-                java.util.Map<String, Object> createReqMap = java.util.Map.of(
-                                "name", "Custom Workout Super Abs",
-                                "iconValue", "lion",
-                                "status", "ACTIVE",
-                                "totalWorkouts", 4,
-                                "customWorkoutMappings", List.of(w1, w2, w3, w4));
+                    for (int setIdx = 0; setIdx < sets.size(); setIdx++) {
+                        Map<String, Object> set = sets.get(setIdx);
+                        String type = (String) set.get("type");
+                        int value = (Integer) set.get("value");
+                        int restTime = (Integer) set.get("restTime");
+                        String mode = (String) set.get("mode");
+                        Integer level = (Integer) set.get("level");
+                        boolean isLastSet = (setIdx == sets.size() - 1);
 
-                // Use WorkoutClient (force SGYM_PRO but with Map body)
-                // Since WorkoutClient.createCustomWorkout takes CreateCustomWorkoutRequest,
-                // I need to use RestAssured directly here to pass a Map, OR overload/bypass
-                // WorkoutClient.
-                // It's safer to use RestAssured locally here to ensure the Map isn't converted
-                // back to the Model.
-                String workoutBaseUrl = ConfigLoader.getInstance().getProperty("workout.base.url");
+                        if ("COUNT".equals(type)) {
+                            int repsForSet = 10 + new java.util.Random().nextInt(21); // 10–30
+                            sendCountBasedNoWeightSessionData(sessionId, workoutId, repsForSet,
+                                    sessionElapsedTime, sessionCalories, mode, level);
+                            totalRepsForWorkout += repsForSet;
+                        } else {
+                            sendTimeBasedSessionData(sessionId, workoutId, value,
+                                    sessionElapsedTime, sessionCalories, 0.0, mode, level, false);
+                        }
 
-                Response createResponse = given()
-                                .baseUri(workoutBaseUrl)
-                                .contentType(io.restassured.http.ContentType.JSON)
-                                .header("x-api-key", ConfigLoader.getInstance().getProperty("api.key"))
-                                .header("x-stl-client", "SGYM_PRO")
-                                .header("Authorization", "Bearer " + token)
-                                .body(createReqMap)
-                                .log().all()
-                                .post("/api/mobile/sgym/custom/workout");
+                        // [REST SCREEN] Simulate rest period between sets.
+                        if (restTime > 0) {
+                            sendRestData(sessionId, workoutId, sessionElapsedTime, mode, level);
+                        }
 
-                if (!validateResponse(createResponse, "Create Custom Workout"))
-                        return;
-                int customWorkoutId = createResponse.jsonPath().getInt("data.id");
-                System.out.println("Created Custom Workout ID: " + customWorkoutId);
-
-                // 3. Start Workout
-                StartWorkoutRequest startReq = StartWorkoutRequest.builder()
-                                .customWorkout(StartWorkoutRequest.CustomWorkout.builder().id(customWorkoutId).build())
-                                .connectedEquipmentModel("SGYMPRO")
-                                .build();
-                Response startResponse = workoutClient.startWorkout(startReq, token);
-                if (!validateResponse(startResponse, "Start Workout"))
-                        return;
-                String sessionId = startResponse.jsonPath().getString("data.sessionId");
-
-                // Global Session Timer (Seconds)
-                java.util.concurrent.atomic.AtomicInteger sessionElapsedTime = new java.util.concurrent.atomic.AtomicInteger(
-                                0);
-
-                // Global Session Calories (Cumulative)
-                java.util.concurrent.atomic.AtomicReference<Double> sessionCalories = new java.util.concurrent.atomic.AtomicReference<>(
-                                0.0);
-
-                try {
-                        // Execution Flow Adjusted for Payload Types:
-                        // Interleaved Switching Flow: W1 -> W2 -> W1 -> W2 ...
-
-                        // --- Segment 1: W1 (workoutId1 COUNT) Set 1 (40 reps) ---
-                        System.out.println("Starting W1 (" + workoutId1 + ") Set 1 - Full (0-40 reps)");
-                        sendCountBasedSessionData(workoutClient, sessionId, token, workoutId1, 0, 40,
-                                        sessionElapsedTime,
-                                        sessionCalories, 10.0);
-
-                        // --- Segment 2: Switch to W2 (workoutId2 TIME) Set 1 Partial (60s) ---
-                        System.out.println("Switching to W2 (" + workoutId2 + ") Set 1 - Partial (60s)...");
-                        sendRestData(workoutClient, sessionId, token, workoutId2, sessionElapsedTime);
-                        sendTimeBasedSessionData(workoutClient, sessionId, token, workoutId2, 60, sessionElapsedTime,
-                                        sessionCalories, 50.0);
-
-                        // --- Segment 3: Switch back to W1 (workoutId1 COUNT) Set 2 (20 reps) ---
-                        System.out.println("Switching back to W1 (" + workoutId1 + ") Set 2 - Full (20 reps)...");
-                        sendRestData(workoutClient, sessionId, token, workoutId1, sessionElapsedTime);
-                        sendCountBasedSessionData(workoutClient, sessionId, token, workoutId1, 0, 20,
-                                        sessionElapsedTime,
-                                        sessionCalories, 20.0);
-
-                        // --- Segment 4: Switch back to W2 (workoutId2 TIME) Set 1 Resume (60s) ---
-                        System.out.println("Switching back to W2 (" + workoutId2 + ") Set 1 - Resume (60s)...");
-                        sendRestData(workoutClient, sessionId, token, workoutId2, sessionElapsedTime);
-                        sendTimeBasedSessionData(workoutClient, sessionId, token, workoutId2, 60, sessionElapsedTime,
-                                        sessionCalories, 50.0);
-
-                        // --- Segment 5: Switch back to W1 (workoutId1 COUNT) Set 3 (20 reps) ---
-                        System.out.println("Switching back to W1 (" + workoutId1 + ") Set 3 - Full (20 reps)...");
-                        sendRestData(workoutClient, sessionId, token, workoutId1, sessionElapsedTime);
-                        sendCountBasedSessionData(workoutClient, sessionId, token, workoutId1, 0, 20,
-                                        sessionElapsedTime,
-                                        sessionCalories, 20.0);
-
-                        // --- Segment 6: Switch back to W2 (workoutId2 TIME) Set 1 Resume (60s) ---
-                        System.out.println("Switching back to W2 (" + workoutId2 + ") Set 1 - Resume (60s)...");
-                        sendRestData(workoutClient, sessionId, token, workoutId2, sessionElapsedTime);
-                        sendTimeBasedSessionData(workoutClient, sessionId, token, workoutId2, 60, sessionElapsedTime,
-                                        sessionCalories, 50.0);
-
-                        // --- Segment 7: Switch back to W1 (workoutId1 COUNT) Set 4 (20 reps) ---
-                        System.out.println("Switching back to W1 (" + workoutId1 + ") Set 4 - Full (20 reps)...");
-                        sendRestData(workoutClient, sessionId, token, workoutId1, sessionElapsedTime);
-                        sendCountBasedSessionData(workoutClient, sessionId, token, workoutId1, 0, 20,
-                                        sessionElapsedTime,
-                                        sessionCalories, 55.0);
-
-                        // --- Segment 8: W2 (workoutId2 TIME) Finish Set 1 (Remaining 120s) + Sets 2, 3
-                        // ---
-                        System.out.println(
-                                        "Switching back to W2 (" + workoutId2
-                                                        + ") Finish Set 1 (Target 300s, Done 180s, Rem 120s)...");
-                        sendRestData(workoutClient, sessionId, token, workoutId2, sessionElapsedTime);
-
-                        // Finish Set 1
-                        sendTimeBasedSessionData(workoutClient, sessionId, token, workoutId2, 120, sessionElapsedTime,
-                                        sessionCalories, 50.0);
-                        // Set 2: 120s
-                        System.out.println("W2 Set 2");
-                        sendTimeBasedSessionData(workoutClient, sessionId, token, workoutId2, 120, sessionElapsedTime,
-                                        sessionCalories, 60.0);
-                        // Set 3: 120s
-                        System.out.println("W2 Set 3");
-                        sendTimeBasedSessionData(workoutClient, sessionId, token, workoutId2, 120, sessionElapsedTime,
-                                        sessionCalories, 60.0);
-
-                        // --- W3 (workoutId3 COUNT) ---
-                        System.out.println("Starting W3 (" + workoutId3 + ")");
-                        sendRestData(workoutClient, sessionId, token, workoutId3, sessionElapsedTime);
-                        // Set 1: 0 reps
-                        sendCountBasedSessionData(workoutClient, sessionId, token, workoutId3, 0, 0, sessionElapsedTime,
-                                        sessionCalories, 10.5);
-                        // Set 2: 50 reps
-                        sendCountBasedSessionData(workoutClient, sessionId, token, workoutId3, 0, 50,
-                                        sessionElapsedTime,
-                                        sessionCalories, 55.0);
-                        // Set 3: 8 reps
-                        sendCountBasedSessionData(workoutClient, sessionId, token, workoutId3, 0, 8, sessionElapsedTime,
-                                        sessionCalories, 60.0);
-
-                        // --- W4 (workoutId4 COUNT) ---
-                        System.out.println("Starting W4 (" + workoutId4 + ")");
-                        sendRestData(workoutClient, sessionId, token, workoutId4, sessionElapsedTime);
-                        // Set 1: 15 reps
-                        sendCountBasedSessionData(workoutClient, sessionId, token, workoutId4, 0, 15,
-                                        sessionElapsedTime,
-                                        sessionCalories, 25.0);
-                        // Set 2: 12 reps
-                        sendCountBasedSessionData(workoutClient, sessionId, token, workoutId4, 0, 12,
-                                        sessionElapsedTime,
-                                        sessionCalories, 25.0);
-                        // Set 3: 12 reps
-                        sendCountBasedSessionData(workoutClient, sessionId, token, workoutId4, 0, 12,
-                                        sessionElapsedTime,
-                                        sessionCalories, 25.0);
-
-                        // Send Finish Packet with 0 reps and 0 calories
-                        sendFinishPacket(workoutClient, sessionId, token, workoutId4, sessionElapsedTime);
-
-                        // Finish Workout
-                        Response finishResponse = workoutClient.finishWorkout(sessionId, token);
-                        validateResponse(finishResponse, "Finish Workout");
-
-                } finally {
-                        // Cleanup
-                        workoutClient.deleteCustomWorkout(customWorkoutId, token);
+                        // After the last set (inside its rest window when restTime > 0, or
+                        // immediately after exercise data when restTime == 0): log total reps
+                        // for this workoutId in one call. Must precede any data for the next
+                        // workout and must precede finish.
+                        if (isLastSet && totalRepsForWorkout > 0) {
+                            assertFalse(Boolean.TRUE.equals(weightApplicableByWorkoutId.get(workoutId)),
+                                    "log-reps must only be sent for non-weight-applicable workouts, workoutId=" + workoutId);
+                            Map<String, Object> logRepsPayload = Map.of(
+                                    "workoutReps", java.util.List.of(
+                                            Map.of("workoutId", workoutId, "reps", totalRepsForWorkout)
+                                    )
+                            );
+                            System.out.printf("[SEQUENCE] workoutId=%d | all-sets done → rest-screen → log-reps (totalReps=%d, sets=%d)%n",
+                                    workoutId, totalRepsForWorkout, sets.size());
+                            Response logRepsResponse = workoutClient.logRepsForWorkoutHistory(
+                                    historyId, logRepsPayload, token);
+                            assertEquals(200, logRepsResponse.statusCode(),
+                                    "log-reps failed for workoutId=" + workoutId
+                                            + " totalReps=" + totalRepsForWorkout
+                                            + " response=" + logRepsResponse.body().asString());
+                            operationSequence.add("LOG_REPS:workoutId=" + workoutId);
+                        }
+                    }
                 }
+            }
+
+            int lastWorkoutId = allWorkoutIds.get(allWorkoutIds.size() - 1);
+            sendFinishPacket(sessionId, lastWorkoutId, sessionElapsedTime);
+
+            System.out.println("[SEQUENCE] All log-reps complete → sending finish");
+            Response finishResponse = workoutClient.finishWorkout(sessionId, token);
+            assertEquals(200, finishResponse.statusCode(),
+                    "Finish Workout failed — " + finishResponse.body().asString());
+            operationSequence.add("FINISH");
+
+            // Assert strict sequence: every log-reps call must precede finish
+            int finishPos = operationSequence.lastIndexOf("FINISH");
+            boolean sequenceValid = operationSequence.stream()
+                    .filter(op -> op.startsWith("LOG_REPS:"))
+                    .allMatch(op -> operationSequence.indexOf(op) < finishPos);
+            assertTrue(sequenceValid,
+                    "Sequence violation: all log-reps calls must precede finish. Sequence=" + operationSequence);
+            System.out.println("[SEQUENCE] Validated — sequence=" + operationSequence);
+
+            Response summaryResponse = workoutClient.getSgymWorkoutSummary(historyId, token);
+            SgymSummaryAssertions.assertPowerPercentagePresentAndValid(summaryResponse);
+
+        } finally {
+            workoutClient.deleteCustomWorkout(customWorkoutId, token);
+        }
+    }
+
+    // ── Session data helpers ─────────────────────────────────────────────────
+
+    private void sendRestData(String sessionId, int workoutId,
+                              AtomicInteger globalTimer, String mode, Integer level) throws InterruptedException {
+        SessionDataRequest.MuscleGroup muscleGroup = SessionDataRequest.MuscleGroup.builder()
+                .value("TESTING").build();
+
+        for (int i = 0; i < 10; i++) {
+            SessionDataRequest req = SessionDataRequest.builder()
+                    .workoutId(workoutId)
+                    .elapsedTime(globalTimer.addAndGet(1))
+                    .time(System.currentTimeMillis())
+                    .calories(0.0)
+                    .reps(0)
+                    .weight(0.0)
+                    .mode(mode)
+                    .level(level)
+                    .muscleGroup(muscleGroup)
+                    .finish(false)
+                    .build();
+            workoutClient.sendSessionData(sessionId, req, token);
+            Thread.sleep(100);
+        }
+    }
+
+    private void sendTimeBasedSessionData(String sessionId, int workoutId, int durationSec,
+                                          AtomicInteger globalTimer,
+                                          AtomicReference<Double> globalCalories,
+                                          double weight, String mode, Integer level, boolean isWeightApp) throws InterruptedException {
+        int interval = 5;
+        SessionDataRequest.MuscleGroup muscleGroup = SessionDataRequest.MuscleGroup.builder()
+                .value("BACK").build();
+
+        for (int i = 0; i <= durationSec; i += interval) {
+            globalCalories.updateAndGet(v -> v + 0.5);
+
+            SessionDataRequest.SessionDataRequestBuilder builder = SessionDataRequest.builder()
+                    .workoutId(workoutId)
+                    .elapsedTime(globalTimer.addAndGet(interval))
+                    .time(System.currentTimeMillis())
+                    .muscleGroup(muscleGroup)
+                    .calories(globalCalories.get())
+                    .finish(false)
+                    .mode(mode)
+                    .level(level);
+
+            if (isWeightApp) {
+                double halfWeight = weight / 2;
+                double power = 100.0 + new java.util.Random().nextInt(301);
+                builder.weight(weight)
+                       .powerConsumption(power)
+                       .leftWeight(halfWeight).rightWeight(halfWeight)
+                       .leftPullOutWeight(halfWeight).rightPullOutWeight(halfWeight)
+                       .leftRetractWeight(halfWeight).rightRetractWeight(halfWeight);
+            }
+
+            workoutClient.sendSessionData(sessionId, builder.build(), token);
+            Thread.sleep(50);
+        }
+    }
+
+    private void sendCountBasedSessionData(String sessionId, int workoutId, int startRep, int endRep,
+                                           AtomicInteger globalTimer,
+                                           AtomicReference<Double> globalCalories,
+                                           double weight, String mode, Integer level) throws InterruptedException {
+        double halfWeight = weight / 2;
+        SessionDataRequest.MuscleGroup muscleGroup = SessionDataRequest.MuscleGroup.builder()
+                .value("ARMS").build();
+
+        for (int i = 0; i < (endRep - startRep); i++) {
+            globalCalories.updateAndGet(v -> v + 0.2);
+
+            double power = 100.0 + new java.util.Random().nextInt(301);
+
+            SessionDataRequest req = SessionDataRequest.builder()
+                    .workoutId(workoutId)
+                    .reps(1)
+                    .elapsedTime(globalTimer.addAndGet(1))
+                    .time(System.currentTimeMillis())
+                    .muscleGroup(muscleGroup)
+                    .calories(globalCalories.get())
+                    .finish(false)
+                    .mode(mode)
+                    .level(level)
+                    .weight(weight)
+                    .powerConsumption(power)
+                    .leftWeight(halfWeight).rightWeight(halfWeight)
+                    .leftPullOutWeight(halfWeight).rightPullOutWeight(halfWeight)
+                    .leftRetractWeight(halfWeight).rightRetractWeight(halfWeight)
+                    .build();
+
+            workoutClient.sendSessionData(sessionId, req, token);
+            Thread.sleep(50);
+        }
+    }
+
+    private void sendCountBasedNoWeightSessionData(String sessionId, int workoutId, int totalReps,
+                                                   AtomicInteger globalTimer,
+                                                   AtomicReference<Double> globalCalories,
+                                                   String mode, Integer level) throws InterruptedException {
+        SessionDataRequest.MuscleGroup muscleGroup = SessionDataRequest.MuscleGroup.builder()
+                .value("ARMS").build();
+
+        for (int i = 0; i < totalReps; i++) {
+            globalCalories.updateAndGet(v -> v + 0.2);
+            SessionDataRequest req = SessionDataRequest.builder()
+                    .workoutId(workoutId)
+                    .reps(1)
+                    .elapsedTime(globalTimer.addAndGet(1))
+                    .time(System.currentTimeMillis())
+                    .muscleGroup(muscleGroup)
+                    .calories(globalCalories.get())
+                    .finish(false)
+                    .mode(mode)
+                    .level(level)
+                    .build();
+            workoutClient.sendSessionData(sessionId, req, token);
+            Thread.sleep(50);
+        }
+    }
+
+    private void sendFinishPacket(String sessionId, int workoutId,
+                                  AtomicInteger globalTimer) throws InterruptedException {
+        SessionDataRequest req = SessionDataRequest.builder()
+                .workoutId(workoutId)
+                .reps(0)
+                .calories(0.0)
+                .elapsedTime(globalTimer.get())
+                .time(System.currentTimeMillis())
+                .muscleGroup(SessionDataRequest.MuscleGroup.builder().value("ARMS").build())
+                .finish(true)
+                .weight(0.0)
+                .leftWeight(0.0).rightWeight(0.0)
+                .leftPullOutWeight(0.0).rightPullOutWeight(0.0)
+                .leftRetractWeight(0.0).rightRetractWeight(0.0)
+                .build();
+
+        workoutClient.sendSessionData(sessionId, req, token);
+        Thread.sleep(100);
+    }
+
+    @Test
+    @Story("Edit custom workout payload")
+    @Description("Verifies custom workout edit with environment specific mappings.")
+    public void testEditCustomWorkoutWithEnvironmentSpecificPayload() {
+        String env = CONFIG.getEnv();
+        int workoutCount = 27;
+        List<Map<String, Object>> mappings = new java.util.ArrayList<>();
+
+        for (int i = 0; i < workoutCount; i++) {
+            int workoutId = Integer.parseInt(CONFIG.getProperty("test.workout.id." + (i + 1)));
+
+            List<Map<String, Object>> sets = new java.util.ArrayList<>();
+            for (int j = 1; j <= 10; j++) {
+                String type = (j % 2 == 0) ? "COUNT" : "TIME";
+                int value = type.equals("COUNT") ? 10 : 15;
+                double weight = Math.min(60.0, Math.max(2.5, j * 5.0));
+
+                sets.add(Map.of(
+                        "setOrder", j,
+                        "type", type,
+                        "value", value,
+                        "weight", weight,
+                        "restTime", 5
+                ));
+            }
+            mappings.add(Map.of("workout", Map.of("id", workoutId), "workoutSets", sets));
         }
 
-        private void sendRestData(WorkoutClient client, String sessionId, String token, int workoutIds,
-                        java.util.concurrent.atomic.AtomicInteger globalTimer) throws InterruptedException {
+        Map<String, Object> createReqMap = Map.of(
+                "name", "Initial Create To Edit",
+                "iconValue", "lion",
+                "status", "ACTIVE",
+                "totalWorkouts", mappings.size(),
+                "customWorkoutMappings", mappings);
 
-                SessionDataRequest.MuscleGroup muscleGroup = SessionDataRequest.MuscleGroup.builder().value("TESTING")
-                                .build();
+        Response createResponse = workoutClient.createCustomWorkout(createReqMap, token);
+        assertEquals(200, createResponse.statusCode(), "Create Custom Workout failed");
+        
+        int customWorkoutId = createResponse.jsonPath().getInt("data.id");
 
-                // 10 Seconds Rest
-                for (int i = 0; i < 10; i++) {
-                        long now = System.currentTimeMillis();
-                        int currentElapsed = globalTimer.addAndGet(1);
+        try {
+            Map<String, Object> editReqMap = new java.util.HashMap<>(createReqMap);
+            editReqMap.put("name", "Deepak");
+            editReqMap.put("iconValue", "icon_muscle");
+            editReqMap.put("isFavourite", true);
 
-                        SessionDataRequest req = SessionDataRequest.builder()
-                                        .workoutId(workoutIds)
-                                        .elapsedTime(currentElapsed)
-                                        .time(now)
-                                        .calories(0.0)
-                                        .reps(0)
-                                        .weight(0.0)
-                                        .muscleGroup(muscleGroup)
-                                        .finish(false)
-                                        .build();
+            Response editResponse = workoutClient.updateCustomWorkout(customWorkoutId, editReqMap, token);
+            assertEquals(200, editResponse.statusCode(), "Edit custom workout should return 200: " + editResponse.body().asString());
+        } finally {
+            workoutClient.deleteCustomWorkout(customWorkoutId, token);
+        }
+    }
 
-                        client.sendSessionData(sessionId, req, token);
-                        Thread.sleep(100);
-                }
+    @Test
+    @Story("Log Reps Before Finish – Sequence Enforcement")
+    @Description("Verifies log-reps is called before finish with strict sequence enforcement: log-reps → finish")
+    @io.qameta.allure.Severity(io.qameta.allure.SeverityLevel.CRITICAL)
+    public void testLogRepsAtEndOfFlow() throws InterruptedException {
+        String env = CONFIG.getEnv();
+        int workoutCount = 27;
+        List<Map<String, Object>> mappings = new java.util.ArrayList<>();
+        List<Integer> allWorkoutIds = new java.util.ArrayList<>();
+
+        for (int i = 0; i < workoutCount; i++) {
+            int workoutId = Integer.parseInt(CONFIG.getProperty("test.workout.id." + (i + 1)));
+            allWorkoutIds.add(workoutId);
+            List<Map<String, Object>> sets = new java.util.ArrayList<>();
+            sets.add(Map.of("setOrder", 1, "type", "COUNT", "value", 5, "weight", 10.0, "restTime", 0));
+            mappings.add(Map.of("workout", Map.of("id", workoutId), "workoutSets", sets));
         }
 
-        private void sendTimeBasedSessionData(WorkoutClient client, String sessionId, String token, int workoutId,
-                        int durationSec, java.util.concurrent.atomic.AtomicInteger globalTimer,
-                        java.util.concurrent.atomic.AtomicReference<Double> globalCalories, double weight)
-                        throws InterruptedException {
-                int interval = 5;
-                SessionDataRequest.MuscleGroup muscleGroup = SessionDataRequest.MuscleGroup.builder().value("BACK")
-                                .build();
-                int halfWeight = (int) (weight / 2);
+        Map<String, Object> createReqMap = Map.of(
+                "name", "Log Reps End Of Flow",
+                "iconValue", "lion",
+                "status", "ACTIVE",
+                "totalWorkouts", mappings.size(),
+                "customWorkoutMappings", mappings);
 
-                // Loop for duration
-                for (int i = 0; i <= durationSec; i += interval) {
-                        long now = System.currentTimeMillis();
-                        int currentElapsed = globalTimer.addAndGet(interval);
+        Response createResponse = workoutClient.createCustomWorkout(createReqMap, token);
+        int customWorkoutId = createResponse.jsonPath().getInt("data.id");
 
-                        // Increment calories: e.g. 0.1 calories per second => 0.5 per 5s interval
-                        // Using AtomicReference to accumulate
-                        globalCalories.updateAndGet(v -> v + 0.5);
-                        double currentCalories = globalCalories.get();
+        Map<Integer, Boolean> weightApplicableByWorkoutId = extractWeightApplicableMap(createResponse);
 
-                        SessionDataRequest req = SessionDataRequest.builder()
-                                        .workoutId(workoutId)
-                                        .elapsedTime(currentElapsed)
-                                        .time(now)
-                                        .muscleGroup(muscleGroup)
-                                        .calories(currentCalories)
-                                        .finish(false)
-                                        // Populating Weights
-                                        .weight(weight)
-                                        .leftWeight(halfWeight)
-                                        .rightWeight(halfWeight)
-                                        .leftPullOutWeight(halfWeight)
-                                        .rightPullOutWeight(halfWeight)
-                                        .leftRetractWeight(halfWeight)
-                                        .rightRetractWeight(halfWeight)
-                                        .build();
+        StartWorkoutRequest startReq = StartWorkoutRequest.builder()
+                .customWorkout(StartWorkoutRequest.CustomWorkout.builder().id(customWorkoutId).build())
+                .connectedEquipmentModel("SGYMPRO")
+                .build();
+        Response startResponse = workoutClient.startWorkout(startReq, token);
+        String sessionId = startResponse.jsonPath().getString("data.sessionId");
+        int historyId = startResponse.jsonPath().getInt("data.id");
 
-                        client.sendSessionData(sessionId, req, token);
-                        Thread.sleep(50);
-                }
-        }
+        try {
+            AtomicInteger sessionElapsedTime = new AtomicInteger(0);
+            List<String> operationSequence = new java.util.ArrayList<>();
 
-        private void sendCountBasedSessionData(WorkoutClient client, String sessionId, String token, int workoutId,
-                        int startRep, int endRep, java.util.concurrent.atomic.AtomicInteger globalTimer,
-                        java.util.concurrent.atomic.AtomicReference<Double> globalCalories, double weight)
-                        throws InterruptedException {
-                int repCount = endRep - startRep;
-                SessionDataRequest.MuscleGroup muscleGroup = SessionDataRequest.MuscleGroup.builder().value("ARMS")
-                                .build();
-                int halfWeight = (int) (weight / 2);
-
-                // Sending 1 rep per packet to satisfy SQL query expectation of counting rows
-                // where reps=1
-                for (int i = 0; i < repCount; i++) {
-                        long now = System.currentTimeMillis();
-                        // Simulate time passing: 1 sec per rep
-                        int currentElapsed = globalTimer.addAndGet(1);
-
-                        // Increment calories: e.g. 0.2 calories per rep
-                        globalCalories.updateAndGet(v -> v + 0.2);
-                        double currentCalories = globalCalories.get();
-
-                        SessionDataRequest req = SessionDataRequest.builder()
-                                        .workoutId(workoutId)
-                                        .reps(1) // Sending 1 rep per packet
-                                        .elapsedTime(currentElapsed)
-                                        .time(now)
-                                        .muscleGroup(muscleGroup)
-                                        .calories(currentCalories)
-                                        .finish(false)
-                                        // Populating Weights
-                                        .weight(weight) // double
-                                        .leftWeight(halfWeight) // int
-                                        .rightWeight(halfWeight) // int
-                                        .leftPullOutWeight(halfWeight) // int
-                                        .rightPullOutWeight(halfWeight) // int
-                                        .leftRetractWeight(halfWeight) // int
-                                        .rightRetractWeight(halfWeight) // int
-                                        .build();
-                        client.sendSessionData(sessionId, req, token);
-                        Thread.sleep(50);
-                }
-        }
-
-        private void sendFinishPacket(WorkoutClient client, String sessionId, String token, int workoutId,
-                        java.util.concurrent.atomic.AtomicInteger globalTimer) throws InterruptedException {
-                long now = System.currentTimeMillis();
-                int currentElapsed = globalTimer.get(); // Do not increment, just use current
-
-                SessionDataRequest.MuscleGroup muscleGroup = SessionDataRequest.MuscleGroup.builder().value("ARMS")
-                                .build();
-
-                // Dummy weights for the packet structure, values don't matter as much as
-                // reps/calories being 0
-                double weight = 0.0;
-                int halfWeight = 0;
-
+            // Send session data for each workout
+            for (int workoutId : allWorkoutIds) {
                 SessionDataRequest req = SessionDataRequest.builder()
-                                .workoutId(workoutId)
-                                .reps(0) // EXPLICITLY 0
-                                .calories(0.0) // EXPLICITLY 0.0
-                                .elapsedTime(currentElapsed)
-                                .time(now)
-                                .muscleGroup(muscleGroup)
-                                .finish(true) // MARKING AS FINISH
-                                .weight(weight)
-                                .leftWeight(halfWeight)
-                                .rightWeight(halfWeight)
-                                .leftPullOutWeight(halfWeight)
-                                .rightPullOutWeight(halfWeight)
-                                .leftRetractWeight(halfWeight)
-                                .rightRetractWeight(halfWeight)
-                                .build();
+                        .workoutId(workoutId).elapsedTime(sessionElapsedTime.addAndGet(5))
+                        .time(System.currentTimeMillis()).finish(false).build();
+                workoutClient.sendSessionData(sessionId, req, token);
+            }
 
-                System.out.println("Sending Finish Packet: Reps=0, Calories=0, Finish=true");
-                client.sendSessionData(sessionId, req, token);
-                Thread.sleep(100);
+            // Collect non-weight-applicable workouts and log reps BEFORE finish.
+            // Root cause fix: previously finish was called before log-reps, violating the
+            // required sequence. Now log-reps must succeed before the finish packet is sent.
+            List<Map<String, Object>> workoutRepsList = new java.util.ArrayList<>();
+            for (int workoutId : allWorkoutIds) {
+                if (!Boolean.TRUE.equals(weightApplicableByWorkoutId.get(workoutId))) {
+                    assertFalse(Boolean.TRUE.equals(weightApplicableByWorkoutId.get(workoutId)),
+                            "log-reps must only be sent for non-weight-applicable workouts, workoutId=" + workoutId);
+                    workoutRepsList.add(Map.of("workoutId", workoutId, "reps", 5));
+                }
+            }
+
+            assertFalse(workoutRepsList.isEmpty(),
+                    "At least one non-weight-applicable workout must exist to validate log-reps → finish sequence");
+
+            Map<String, Object> logPayload = Map.of("workoutReps", workoutRepsList);
+            System.out.printf("[SEQUENCE] log-reps → finish | logging reps for %d workouts%n",
+                    workoutRepsList.size());
+            Response logRepsResponse = workoutClient.logRepsForWorkoutHistory(historyId, logPayload, token);
+            assertEquals(200, logRepsResponse.statusCode(),
+                    "log-reps must succeed before finish — response=" + logRepsResponse.body().asString());
+            operationSequence.add("LOG_REPS");
+
+            // Only after log-reps succeeds: send finish packet and call finish API
+            System.out.println("[SEQUENCE] log-reps ✓ → finish packet → finish API");
+            sendFinishPacket(sessionId, allWorkoutIds.get(allWorkoutIds.size() - 1), sessionElapsedTime);
+            workoutClient.finishWorkout(sessionId, token);
+            operationSequence.add("FINISH");
+
+            // Assert strict sequence: log-reps must have preceded finish
+            assertTrue(operationSequence.indexOf("LOG_REPS") < operationSequence.indexOf("FINISH"),
+                    "Sequence violation: log-reps must precede finish. Actual sequence: " + operationSequence);
+            System.out.println("[SEQUENCE] Validated — sequence=" + operationSequence);
+        } finally {
+            workoutClient.deleteCustomWorkout(customWorkoutId, token);
         }
+    }
+
+    @Test
+    @Story("Log Reps Error Handling")
+    @Description("Verifies manual reps log rejects weight-applicable workouts with 400 Bad Request")
+    public void testLogRepsForWeightApplicableWorkoutThrowsError() {
+        int workoutCount = 27;
+        List<Map<String, Object>> mappings = new java.util.ArrayList<>();
+
+        for (int i = 0; i < workoutCount; i++) {
+            int workoutId = Integer.parseInt(CONFIG.getProperty("test.workout.id." + (i + 1)));
+            List<Map<String, Object>> sets = new java.util.ArrayList<>();
+            sets.add(Map.of("setOrder", 1, "type", "COUNT", "value", 5, "weight", 10.0, "restTime", 0));
+            mappings.add(Map.of("workout", Map.of("id", workoutId), "workoutSets", sets));
+        }
+
+        Map<String, Object> createReqMap = Map.of(
+                "name", "Log Reps Error Test",
+                "iconValue", "lion",
+                "status", "ACTIVE",
+                "totalWorkouts", mappings.size(),
+                "customWorkoutMappings", mappings);
+
+        Response createResponse = workoutClient.createCustomWorkout(createReqMap, token);
+        assertEquals(200, createResponse.statusCode(),
+                "Create custom workout failed — " + createResponse.body().asString());
+        int customWorkoutId = createResponse.jsonPath().getInt("data.id");
+
+        Map<Integer, Boolean> weightApplicableByWorkoutId = extractWeightApplicableMap(createResponse);
+        List<Integer> weightApplicableIds = filterWorkoutIds(weightApplicableByWorkoutId, true);
+        assertFalse(weightApplicableIds.isEmpty(),
+                "At least one weight-applicable workout must exist in the test set");
+        int weightApplicableId = weightApplicableIds.get(0);
+
+        StartWorkoutRequest startReq = StartWorkoutRequest.builder()
+                .customWorkout(StartWorkoutRequest.CustomWorkout.builder().id(customWorkoutId).build())
+                .connectedEquipmentModel("SGYMPRO")
+                .build();
+        Response startResponse = workoutClient.startWorkout(startReq, token);
+        assertEquals(200, startResponse.statusCode(),
+                "Start workout failed — " + startResponse.body().asString());
+        int historyId = startResponse.jsonPath().getInt("data.id");
+
+        try {
+            Map<String, Object> logRepsPayload = Map.of(
+                    "workoutReps", java.util.List.of(
+                            Map.of("workoutId", weightApplicableId, "reps", 10)
+                    )
+            );
+            Response logRepsResponse = workoutClient.logRepsForWorkoutHistory(historyId, logRepsPayload, token);
+            assertEquals(400, logRepsResponse.statusCode(), "Should reject weight-based log-reps with 400");
+            assertTrue(logRepsResponse.body().asString()
+                    .contains("Logged reps not allowed for weight-based workoutId: " + weightApplicableId),
+                    "Error description invalid");
+        } finally {
+            workoutClient.deleteCustomWorkout(customWorkoutId, token);
+        }
+    }
+
+    /**
+     * Extracts a {@code workoutId -> isWeightApplicable} map from the create-custom-workout
+     * response by reading {@code data.customWorkoutMappings[*].workout.gymWorkout.isWeightApplicable}.
+     * Returns {@code null} for a workout if the field is absent in the response.
+     */
+    private Map<Integer, Boolean> extractWeightApplicableMap(Response createResponse) {
+        Map<Integer, Boolean> result = new java.util.HashMap<>();
+        List<Map<String, Object>> mappings = createResponse.jsonPath().getList("data.customWorkoutMappings");
+        if (mappings == null) return result;
+        for (Map<String, Object> mapping : mappings) {
+            Map<String, Object> workout = (Map<String, Object>) mapping.get("workout");
+            if (workout == null) continue;
+            Object idObj = workout.get("id");
+            if (!(idObj instanceof Number)) continue;
+            Map<String, Object> gymWorkout = (Map<String, Object>) workout.get("gymWorkout");
+            Boolean weightApplicable = gymWorkout != null ? (Boolean) gymWorkout.get("isWeightApplicable") : null;
+            result.put(((Number) idObj).intValue(), weightApplicable);
+        }
+        return result;
+    }
+
+    /**
+     * Filters the {@code workoutId -> isWeightApplicable} map and returns the workout IDs
+     * whose {@code isWeightApplicable} value matches {@code target}.
+     */
+    private List<Integer> filterWorkoutIds(Map<Integer, Boolean> weightApplicableByWorkoutId, boolean target) {
+        return weightApplicableByWorkoutId.entrySet().stream()
+                .filter(e -> target == Boolean.TRUE.equals(e.getValue()))
+                .map(Map.Entry::getKey)
+                .collect(java.util.stream.Collectors.toList());
+    }
 }

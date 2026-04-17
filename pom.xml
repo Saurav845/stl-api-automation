@@ -19,12 +19,15 @@
         <junit.jupiter.version>5.10.0</junit.jupiter.version>
         <allure.version>2.24.0</allure.version>
         <jackson.version>2.15.2</jackson.version>
-        <lombok.version>1.18.30</lombok.version>
+        <lombok.version>1.18.44</lombok.version>
         <aspectj.version>1.9.20</aspectj.version>
         <wiremock.version>2.35.0</wiremock.version>
         <kafka.version>3.6.0</kafka.version>
         <awaitility.version>4.2.0</awaitility.version>
 
+        <!-- ── Observability add-on versions ───────────────────────── -->
+        <prometheus.version>0.16.0</prometheus.version>
+        <reportportal.agent.version>5.4.0</reportportal.agent.version>
 
     </properties>
 
@@ -113,6 +116,37 @@
             <scope>test</scope>
         </dependency>
 
+        <!-- ── Prometheus (open-source, Apache-2.0) ─────────────────── -->
+        <dependency>
+            <groupId>io.prometheus</groupId>
+            <artifactId>simpleclient</artifactId>
+            <version>${prometheus.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.prometheus</groupId>
+            <artifactId>simpleclient_httpserver</artifactId>
+            <version>${prometheus.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.prometheus</groupId>
+            <artifactId>simpleclient_hotspot</artifactId>
+            <version>${prometheus.version}</version>
+        </dependency>
+
+        <!-- ── ReportPortal JUnit 5 agent (open-source, Apache-2.0) ── -->
+        <dependency>
+            <groupId>com.epam.reportportal</groupId>
+            <artifactId>agent-java-junit5</artifactId>
+            <version>${reportportal.agent.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.epam.reportportal</groupId>
+            <artifactId>logger-java-logback</artifactId>
+            <version>5.2.2</version>
+            <scope>test</scope>
+        </dependency>
+
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-simple</artifactId>
@@ -166,6 +200,12 @@
                         <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
                         <env>${env}</env>
                         <app.env>${app.env}</app.env>
+                        <!-- ReportPortal: override via -D or env vars -->
+                        <rp.enable>${rp.enable}</rp.enable>
+                        <rp.endpoint>${rp.endpoint}</rp.endpoint>
+                        <rp.api.key>${rp.api.key}</rp.api.key>
+                        <rp.project>${rp.project}</rp.project>
+                        <rp.launch>${rp.launch}</rp.launch>
                     </systemPropertyVariables>
                 </configuration>
                 <dependencies>
@@ -184,6 +224,7 @@
                 <configuration>
                     <reportVersion>2.24.0</reportVersion>
                     <resultsDirectory>${project.build.directory}/allure-results</resultsDirectory>
+                    <reportTimeout>1200</reportTimeout>
                 </configuration>
             </plugin>
         </plugins>

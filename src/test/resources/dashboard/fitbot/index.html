@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sportstech Fitbot Command Centre</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+    <div class="background-glow background-glow-left"></div>
+    <div class="background-glow background-glow-right"></div>
+
+    <main class="dashboard">
+        <section class="status-panel glass-card">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">Real-time API execution</p>
+                    <h1>Sportstech Fitbot Command Centre</h1>
+                </div>
+                <div class="header-side">
+                    <div class="env-badge" id="env-badge">DEV</div>
+                    <div class="live-pill" id="live-pill">Idle</div>
+                </div>
+            </div>
+
+            <div class="test-spotlight">
+                <p class="label">Current test</p>
+                <h2 id="current-test">Waiting for tests...</h2>
+                <p class="suite-name" id="suite-name">JUnit Test Run</p>
+            </div>
+
+            <div class="activity-strip-card">
+                <div class="activity-strip-header">
+                    <p class="label">Recent activity</p>
+                    <span class="activity-meta" id="health-score">Health 100</span>
+                </div>
+                <div class="activity-strip" id="activity-strip"></div>
+            </div>
+
+            <div class="progress-card">
+                <div class="progress-header">
+                    <div>
+                        <p class="label">Progress</p>
+                        <strong id="progress-summary">0 / 0 tests</strong>
+                    </div>
+                    <span class="progress-percent" id="progress-percent">0%</span>
+                </div>
+                <div class="progress-track" aria-hidden="true">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-meta-row">
+                    <span id="elapsed-time">Elapsed 0s</span>
+                    <span id="eta-time">ETA --</span>
+                </div>
+            </div>
+
+            <div class="dashboard-tabs">
+                <button class="tab-button active" type="button" data-tab="overview">Overview</button>
+                <button class="tab-button" type="button" data-tab="performance">Performance</button>
+                <button class="tab-button" type="button" data-tab="api">API</button>
+            </div>
+
+            <div class="tab-panel active" data-panel="overview">
+                <div class="metrics-grid">
+                    <article class="metric-card">
+                        <span class="metric-label">Total tests</span>
+                        <strong id="tests-count">0</strong>
+                    </article>
+                    <article class="metric-card">
+                        <span class="metric-label">Passed</span>
+                        <strong id="passed-count">0</strong>
+                    </article>
+                    <article class="metric-card">
+                        <span class="metric-label">Failed</span>
+                        <strong id="failed-count">0</strong>
+                    </article>
+                    <article class="metric-card">
+                        <span class="metric-label">Skipped</span>
+                        <strong id="skipped-count">0</strong>
+                    </article>
+                    <article class="metric-card">
+                        <span class="metric-label">Executed</span>
+                        <strong id="total-count">0</strong>
+                    </article>
+                </div>
+
+                <div class="status-strip">
+                    <div>
+                        <span class="label">Execution status</span>
+                        <strong id="execution-status">IDLE</strong>
+                    </div>
+                    <div>
+                        <span class="label">Running now</span>
+                        <strong id="running-count">0</strong>
+                    </div>
+                </div>
+
+                <div class="hotspots-card">
+                    <div class="hotspots-header">
+                        <p class="label">Failure hotspots</p>
+                        <span class="hotspot-hint">Top groups</span>
+                    </div>
+                    <div class="hotspots-list" id="hotspots-list">
+                        <span class="hotspot-empty">No hotspots yet.</span>
+                    </div>
+                </div>
+
+                <div class="failure-card">
+                    <p class="label">Latest failure</p>
+                    <p id="latest-failure">No failures so far.</p>
+                </div>
+            </div>
+
+            <div class="tab-panel" data-panel="performance">
+                <div class="performance-grid">
+                    <article class="performance-card">
+                        <p class="label">Current test runtime</p>
+                        <strong id="current-runtime">0 ms</strong>
+                    </article>
+                    <article class="performance-card">
+                        <p class="label">Average duration</p>
+                        <strong id="average-duration">0 ms</strong>
+                    </article>
+                    <article class="performance-card">
+                        <p class="label">Slowest test</p>
+                        <strong id="slowest-duration">0 ms</strong>
+                        <span class="perf-detail" id="slowest-name">No completed tests</span>
+                    </article>
+                </div>
+
+                <div class="sparkline-card">
+                    <div class="sparkline-header">
+                        <div>
+                            <p class="label">Execution performance</p>
+                            <strong id="sparkline-summary">Recent durations</strong>
+                        </div>
+                    </div>
+                    <div class="duration-bars" id="duration-bars" aria-hidden="true"></div>
+                </div>
+
+                <div class="failure-card">
+                    <p class="label">Latest SLA warning</p>
+                    <p id="latest-sla-warning">No SLA breaches so far.</p>
+                </div>
+            </div>
+
+            <div class="tab-panel" data-panel="api">
+                <div class="api-grid">
+                    <article class="performance-card">
+                        <p class="label">Current endpoint</p>
+                        <strong id="current-endpoint">Waiting for API calls...</strong>
+                    </article>
+                    <article class="performance-card">
+                        <p class="label">Slowest API endpoint</p>
+                        <strong id="slowest-endpoint-duration">0 ms</strong>
+                        <span class="perf-detail" id="slowest-endpoint-name">No API calls yet</span>
+                    </article>
+                </div>
+
+                <div class="http-status-grid">
+                    <article class="status-code-card">
+                        <span class="metric-label">HTTP 2xx</span>
+                        <strong id="http-2xx-count">0</strong>
+                    </article>
+                    <article class="status-code-card">
+                        <span class="metric-label">HTTP 4xx</span>
+                        <strong id="http-4xx-count">0</strong>
+                    </article>
+                    <article class="status-code-card">
+                        <span class="metric-label">HTTP 5xx</span>
+                        <strong id="http-5xx-count">0</strong>
+                    </article>
+                    <article class="status-code-card">
+                        <span class="metric-label">SLA breaches</span>
+                        <strong id="sla-breach-count">0</strong>
+                    </article>
+                </div>
+
+                <div class="hotspots-card">
+                    <div class="hotspots-header">
+                        <p class="label">Endpoint hotspots</p>
+                        <span class="hotspot-hint">Most active APIs</span>
+                    </div>
+                    <div class="hotspots-list" id="endpoint-hotspots-list">
+                        <span class="hotspot-empty">No endpoints yet.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="fitbot-panel">
+            <div class="fitbot-stage glass-card">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="fitbot-ring" id="fitbot-ring"></div>
+                <div class="spark spark-one"></div>
+                <div class="spark spark-two"></div>
+                <div class="spark spark-three"></div>
+                <div class="fitbot-speech" id="fitbot-speech">Standing by for your next API test run.</div>
+                <div class="fitbot idle" id="fitbot">
+                    <div class="fitbot-shadow"></div>
+                    <div class="fitbot-floor-glow"></div>
+                    <div class="antenna">
+                        <div class="antenna-light"></div>
+                    </div>
+                    <div class="head">
+                        <div class="head-shell"></div>
+                        <div class="ear ear-left"></div>
+                        <div class="ear ear-right"></div>
+                        <div class="screen">
+                            <div class="brow brow-left"></div>
+                            <div class="brow brow-right"></div>
+                            <div class="eyes">
+                                <span class="eye left-eye"></span>
+                                <span class="eye right-eye"></span>
+                            </div>
+                            <div class="mouth"></div>
+                        </div>
+                    </div>
+                    <div class="arm left-arm"></div>
+                    <div class="arm right-arm"></div>
+                    <div class="body">
+                        <div class="chest-label">FITBOT</div>
+                        <div class="chest-plate">
+                            <div class="brand-mark" aria-hidden="true">
+                                <span class="brand-stroke brand-stroke-top"></span>
+                                <span class="brand-stroke brand-stroke-bottom"></span>
+                            </div>
+                        </div>
+                        <div class="belt-panel">ACTIVATE</div>
+                    </div>
+                    <div class="legs">
+                        <div class="leg leg-left">
+                            <div class="leg-joint"></div>
+                            <div class="boot boot-left"></div>
+                        </div>
+                        <div class="leg leg-right">
+                            <div class="leg-joint"></div>
+                            <div class="boot boot-right"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fitbot-copy">
+                    <p class="eyebrow">Fitbot mood</p>
+                    <h3 id="fitbot-mood">Calm and ready</h3>
+                    <p id="fitbot-message">Standing by for your next API test run.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

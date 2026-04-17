@@ -25,23 +25,15 @@ public class PayloadSanitizer {
 
         int maxSize = HealingConfig.getInstance().getMaxPayloadSize();
 
-        // Trim if too large to save LLM tokens and ensure fast execution
-        String sanitized = payload;
+        // Mask sensitive data FIRST so nothing leaks through the truncation boundary
+        String sanitized = JWT_PATTERN.matcher(payload).replaceAll("[REDACTED_JWT]");
+        sanitized = EMAIL_PATTERN.matcher(sanitized).replaceAll("[REDACTED_EMAIL]");
+        sanitized = PHONE_PATTERN.matcher(sanitized).replaceAll("[REDACTED_PHONE]");
+
+        // Truncate AFTER masking to keep the output within the LLM token budget
         if (sanitized.length() > maxSize) {
             sanitized = sanitized.substring(0, maxSize) + "\n... [PAYLOAD TRUNCATED BY HEALING ADD-ON]";
         }
-
-        // Mask JWT tokens
-        Matcher jwtMatcher = JWT_PATTERN.matcher(sanitized);
-        sanitized = jwtMatcher.replaceAll("[REDACTED_JWT]");
-
-        // Mask Emails
-        Matcher emailMatcher = EMAIL_PATTERN.matcher(sanitized);
-        sanitized = emailMatcher.replaceAll("[REDACTED_EMAIL]");
-
-        // Optional: Mask Phones (Could be aggressive, but safest for LLM)
-        Matcher phoneMatcher = PHONE_PATTERN.matcher(sanitized);
-        sanitized = phoneMatcher.replaceAll("[REDACTED_PHONE]");
 
         return sanitized;
     }

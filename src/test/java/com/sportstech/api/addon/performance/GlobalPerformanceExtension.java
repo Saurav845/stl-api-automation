@@ -6,13 +6,17 @@ import org.junit.jupiter.api.extension.ExtensionContext;
 
 public class GlobalPerformanceExtension implements BeforeAllCallback {
 
-    private static boolean registered = false;
+    private static volatile boolean registered = false;
 
     @Override
     public void beforeAll(ExtensionContext context) {
         if (!registered) {
-            RestAssured.filters(new PerformanceFilter());
-            registered = true;
+            synchronized (GlobalPerformanceExtension.class) {
+                if (!registered) {
+                    RestAssured.filters(new PerformanceFilter());
+                    registered = true;
+                }
+            }
         }
     }
 }

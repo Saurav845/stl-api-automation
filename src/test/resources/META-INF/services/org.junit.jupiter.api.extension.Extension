@@ -1,1 +1,3 @@
 com.sportstech.api.addon.performance.GlobalPerformanceExtension
+com.sportstech.api.addon.metrics.PrometheusExtension
+com.sportstech.api.addon.dashboard.FitbotDashboardExtension
