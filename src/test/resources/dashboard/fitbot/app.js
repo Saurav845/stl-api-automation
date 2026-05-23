@@ -38,6 +38,9 @@ const hotspotsListEl = document.getElementById("hotspots-list");
 const endpointHotspotsListEl = document.getElementById("endpoint-hotspots-list");
 const fitbotSpeechEl = document.getElementById("fitbot-speech");
 const latestSlaWarningEl = document.getElementById("latest-sla-warning");
+const reportLinksEl = document.getElementById("report-links");
+const tokenReportLinkEl = document.getElementById("token-report-link");
+const tokenBugReportLinkEl = document.getElementById("token-bug-report-link");
 const tabButtons = Array.from(document.querySelectorAll(".tab-button"));
 const tabPanels = Array.from(document.querySelectorAll(".tab-panel"));
 
@@ -46,6 +49,13 @@ const statusClasses = ["idle", "running", "passed", "failed", "skipped", "finish
 
 // Enhancement: tracks previous visual state so confetti fires only on transition
 let _prevVisualState = null;
+let _dashboardSettings = {
+    voiceEnabled: false,
+    voiceName: "FitBot",
+    greetingUser: "",
+    preferredReport: "custom-html"
+};
+let _lastSpokenText = "";
 
 const moods = {
     IDLE: {
@@ -304,7 +314,27 @@ function render(snapshot) {
     renderDurations(snapshot.recentDurations || []);
     renderHotspots(snapshot.failureHotspots || []);
     renderEndpointHotspots(snapshot.endpointHotspots || []);
+    renderReportLinks(snapshot);
     applyStatus(snapshot);
+}
+
+function renderReportLinks(snapshot) {
+    const reportUrl = snapshot.reportUrl || "";
+    const bugReportUrl = snapshot.bugReportUrl || "";
+    const hasLinks = Boolean(reportUrl || bugReportUrl);
+    reportLinksEl.hidden = !hasLinks;
+    if (reportUrl) {
+        tokenReportLinkEl.href = reportUrl;
+        tokenReportLinkEl.hidden = false;
+    } else {
+        tokenReportLinkEl.hidden = true;
+    }
+    if (bugReportUrl) {
+        tokenBugReportLinkEl.href = bugReportUrl;
+        tokenBugReportLinkEl.hidden = false;
+    } else {
+        tokenBugReportLinkEl.hidden = true;
+    }
 }
 
 function activateTab(tabName) {
@@ -349,7 +379,26 @@ function _fbUpdateSpeech(text) {
     _fbSpeechTimer = setTimeout(() => {
         fitbotSpeechEl.textContent = text;
         fitbotSpeechEl.classList.remove("speech-updating");
+        _fbSpeak(text);
     }, 215);
+}
+
+function _fbSpeak(text) {
+    if (!_dashboardSettings.voiceEnabled || !("speechSynthesis" in window) || !text || text === _lastSpokenText) {
+        return;
+    }
+    _lastSpokenText = text;
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 1;
+    utterance.pitch = 1;
+    const voices = window.speechSynthesis.getVoices();
+    const preferredVoice = voices.find((voice) =>
+        voice.name.toLowerCase().includes((_dashboardSettings.voiceName || "").toLowerCase()));
+    if (preferredVoice) {
+        utterance.voice = preferredVoice;
+    }
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utterance);
 }
 
 // --- Mood / message text fade-swap ---
@@ -444,4 +493,13 @@ render({
     status: "IDLE"
 });
 activateTab("overview");
+fetch("/settings")
+    .then((response) => response.json())
+    .then((settings) => {
+        _dashboardSettings = { ..._dashboardSettings, ...settings };
+        if (_dashboardSettings.greetingUser) {
+            _fbUpdateSpeech(`Hi ${_dashboardSettings.greetingUser}. FitBot is ready to watch the run.`);
+        }
+    })
+    .catch(() => {});
 connect();

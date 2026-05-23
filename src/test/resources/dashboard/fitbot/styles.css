@@ -234,6 +234,26 @@ h2 {
     font-size: 1.2rem;
 }
 
+.report-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.report-links[hidden] {
+    display: none;
+}
+
+.report-links a {
+    color: var(--text-main);
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 0.84rem;
+}
+
 .fitbot-stage {
     position: relative;
     min-height: 100%;

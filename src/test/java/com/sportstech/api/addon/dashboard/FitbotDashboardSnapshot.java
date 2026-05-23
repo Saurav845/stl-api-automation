@@ -36,6 +36,8 @@ public record FitbotDashboardSnapshot(
         List<String> endpointHotspots,
         String latestSlaWarning,
         String latestFailureMessage,
+        String reportUrl,
+        String bugReportUrl,
         long updatedAtEpochMillis
 ) {
 }

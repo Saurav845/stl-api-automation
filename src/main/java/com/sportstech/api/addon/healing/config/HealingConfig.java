@@ -23,10 +23,10 @@ public class HealingConfig {
         loadProperties();
 
         // System properties override file properties
-        healingEnabled = Boolean.parseBoolean(
-                System.getProperty("healing.enabled", properties.getProperty("healing.enabled", "false")));
-        persistenceEnabled = Boolean.parseBoolean(System.getProperty("healing.persistence-enabled",
-                properties.getProperty("healing.persistence-enabled", "false")));
+        healingEnabled = Boolean.parseBoolean(resolveProperty(
+                "healing.enabled", "self.healing.enabled", "false"));
+        persistenceEnabled = Boolean.parseBoolean(resolveProperty(
+                "healing.persistence-enabled", "self.healing.auto.write.enabled", "false"));
 
         try {
             confidenceThreshold = Double.parseDouble(System.getProperty("healing.confidence-threshold",
@@ -74,5 +74,21 @@ public class HealingConfig {
 
     public int getMaxPayloadSize() {
         return maxPayloadSize;
+    }
+
+    private String resolveProperty(String primaryKey, String aliasKey, String defaultValue) {
+        String primary = System.getProperty(primaryKey);
+        if (primary != null && !primary.isBlank()) {
+            return primary;
+        }
+        String alias = System.getProperty(aliasKey);
+        if (alias != null && !alias.isBlank()) {
+            return alias;
+        }
+        String filePrimary = properties.getProperty(primaryKey);
+        if (filePrimary != null && !filePrimary.isBlank()) {
+            return filePrimary;
+        }
+        return properties.getProperty(aliasKey, defaultValue);
     }
 }

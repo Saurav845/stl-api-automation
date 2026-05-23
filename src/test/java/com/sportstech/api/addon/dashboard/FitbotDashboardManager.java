@@ -68,6 +68,8 @@ public final class FitbotDashboardManager {
     private final AtomicReference<String> suiteName = new AtomicReference<>("JUnit Test Run");
     private final AtomicReference<String> currentTest = new AtomicReference<>("Waiting for tests...");
     private final AtomicReference<String> latestFailureMessage = new AtomicReference<>("");
+    private final AtomicReference<String> reportUrl = new AtomicReference<>("");
+    private final AtomicReference<String> bugReportUrl = new AtomicReference<>("");
     private final AtomicReference<FitbotDashboardStatus> status = new AtomicReference<>(FitbotDashboardStatus.IDLE);
     private final AtomicReference<FitbotDashboardEventType> lastEvent = new AtomicReference<>(FitbotDashboardEventType.SUITE_FINISHED);
     private final CopyOnWriteArrayList<SseClient> clients = new CopyOnWriteArrayList<>();
@@ -100,7 +102,12 @@ public final class FitbotDashboardManager {
             server.createContext("/styles.css", new StaticFileHandler("styles.css", "text/css; charset=UTF-8"));
             server.createContext("/app.js", new StaticFileHandler("app.js", "application/javascript; charset=UTF-8"));
             server.createContext("/fitbot-reference.png", new StaticFileHandler("fitbot-reference.png", "image/png"));
+            server.createContext("/settings", new SettingsHandler());
             server.createContext("/events", new SseHandler());
+            server.createContext("/token-validation-report/", new FileSystemReportHandler("target/token-validation-report/index.html", "text/html; charset=UTF-8"));
+            server.createContext("/token-validation-report/index.html", new FileSystemReportHandler("target/token-validation-report/index.html", "text/html; charset=UTF-8"));
+            server.createContext("/token-validation-report/execution-summary.json", new FileSystemReportHandler("target/token-validation-report/execution-summary.json", "application/json; charset=UTF-8"));
+            server.createContext("/token-validation-report/bug-report.html", new FileSystemReportHandler("target/token-validation-report/bug-report.html", "text/html; charset=UTF-8"));
             server.setExecutor(Executors.newCachedThreadPool());
             server.start();
             dashboardUrl = "http://" + host + ":" + port + "/";
@@ -170,6 +177,7 @@ public final class FitbotDashboardManager {
         status.set(FitbotDashboardStatus.FINISHED);
         currentTest.set("Execution complete");
         publish(FitbotDashboardEventType.SUITE_FINISHED);
+        keepAliveIfConfigured();
     }
 
     public void testStarted(String testId, String testName) {
@@ -272,6 +280,26 @@ public final class FitbotDashboardManager {
         }
     }
 
+    public String dashboardUrl() {
+        ensureStarted();
+        return dashboardUrl;
+    }
+
+    public void publishReportLinks(String reportPath, String bugReportPath) {
+        if (!isEnabled()) {
+            return;
+        }
+        ensureStarted();
+        String base = dashboardUrl == null ? "" : dashboardUrl.replaceAll("/$", "");
+        if (reportPath != null && !reportPath.isBlank()) {
+            reportUrl.set(base.isBlank() ? reportPath : base + "/token-validation-report/");
+        }
+        if (bugReportPath != null && !bugReportPath.isBlank()) {
+            bugReportUrl.set(base.isBlank() ? bugReportPath : base + "/token-validation-report/bug-report.html");
+        }
+        publish(FitbotDashboardEventType.SUITE_FINISHED);
+    }
+
     private void publish(FitbotDashboardEventType eventType) {
         lastEvent.set(eventType);
         FitbotDashboardSnapshot snapshot = snapshot();
@@ -333,6 +361,8 @@ public final class FitbotDashboardManager {
                 endpointHotspotsSnapshot(),
                 latestSlaWarning.get(),
                 latestFailureMessage.get(),
+                reportUrl.get(),
+                bugReportUrl.get(),
                 now
         );
     }
@@ -345,7 +375,27 @@ public final class FitbotDashboardManager {
         if (message == null || message.isBlank()) {
             message = cause.getClass().getSimpleName();
         }
+        if (Boolean.parseBoolean(resolveSetting("auto.rca.enabled", "false"))) {
+            message = message + " | RCA: " + probableRca(message);
+        }
         return trim(message);
+    }
+
+    private String probableRca(String message) {
+        String lower = message == null ? "" : message.toLowerCase();
+        if (lower.contains("status") || lower.contains("401") || lower.contains("403")) {
+            return "Functional/auth contract mismatch or token policy change.";
+        }
+        if (lower.contains("p95") || lower.contains("p99") || lower.contains("latency") || lower.contains("sla")) {
+            return "Performance degradation, blocking call, dependency latency, or virtual-thread configuration issue.";
+        }
+        if (lower.contains("trace") || lower.contains("metrics") || lower.contains("observability")) {
+            return "Observability propagation or metrics exposure regression.";
+        }
+        if (lower.contains("jwt") || lower.contains("algorithm") || lower.contains("scope") || lower.contains("role")) {
+            return "JWT validation hardening gap or claim validation regression.";
+        }
+        return "Review API evidence, assertion details, and service logs for the failing trace ID.";
     }
 
     private String trim(String value) {
@@ -498,6 +548,28 @@ public final class FitbotDashboardManager {
         return ConfigLoader.getInstance().getProperty(key, defaultValue);
     }
 
+    private void keepAliveIfConfigured() {
+        int keepAliveSeconds;
+        try {
+            keepAliveSeconds = Integer.parseInt(resolveSetting("dashboard.keepalive.seconds", "0"));
+        } catch (NumberFormatException e) {
+            keepAliveSeconds = 0;
+        }
+        if (keepAliveSeconds <= 0 || server == null) {
+            return;
+        }
+        final int keepAliveDurationSeconds = keepAliveSeconds;
+        Thread keepAliveThread = new Thread(() -> {
+            try {
+                Thread.sleep(keepAliveDurationSeconds * 1000L);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }, "fitbot-dashboard-keepalive");
+        keepAliveThread.setDaemon(false);
+        keepAliveThread.start();
+    }
+
     private final class SseHandler implements HttpHandler {
         @Override
         public void handle(HttpExchange exchange) throws IOException {
@@ -540,6 +612,22 @@ public final class FitbotDashboardManager {
         }
     }
 
+    private static final class SettingsHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            java.util.Map<String, Object> settings = new java.util.LinkedHashMap<>();
+            settings.put("voiceEnabled", Boolean.parseBoolean(resolveSetting("dashboard.voice.enabled", "false")));
+            settings.put("voiceName", resolveSetting("dashboard.voice.name", "FitBot"));
+            settings.put("greetingUser", resolveSetting("dashboard.greeting.user", ""));
+            settings.put("preferredReport", resolveSetting("dashboard.report.preferred", "custom-html"));
+            byte[] body = OBJECT_MAPPER.writeValueAsBytes(settings);
+            exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
+            exchange.sendResponseHeaders(200, body.length);
+            exchange.getResponseBody().write(body);
+            exchange.close();
+        }
+    }
+
     private static final class StaticFileHandler implements HttpHandler {
         private final String resourceName;
         private final String contentType;
@@ -565,6 +653,34 @@ public final class FitbotDashboardManager {
                 }
                 return stream.readAllBytes();
             }
+        }
+    }
+
+    private static final class FileSystemReportHandler implements HttpHandler {
+        private final String path;
+        private final String contentType;
+
+        private FileSystemReportHandler(String path, String contentType) {
+            this.path = path;
+            this.contentType = contentType;
+        }
+
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            java.nio.file.Path filePath = java.nio.file.Paths.get(path);
+            if (!java.nio.file.Files.exists(filePath)) {
+                byte[] body = ("Report not generated yet: " + path).getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                exchange.getResponseHeaders().set("Content-Type", "text/plain; charset=UTF-8");
+                exchange.sendResponseHeaders(404, body.length);
+                exchange.getResponseBody().write(body);
+                exchange.close();
+                return;
+            }
+            byte[] body = java.nio.file.Files.readAllBytes(filePath);
+            exchange.getResponseHeaders().set("Content-Type", contentType);
+            exchange.sendResponseHeaders(200, body.length);
+            exchange.getResponseBody().write(body);
+            exchange.close();
         }
     }
 }

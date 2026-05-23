@@ -45,6 +45,11 @@ public abstract class BaseApiTest {
      */
     protected String userId;
 
+    public static void assertStatus(Response response, int expectedStatus, String message) {
+        assertEquals(expectedStatus, response.statusCode(),
+                message + " — response body: " + response.body().asString());
+    }
+
     // ── Convenience login methods ────────────────────────────────────────────
 
     /** Authenticates with the configured default test user. */
